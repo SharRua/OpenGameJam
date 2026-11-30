@@ -1,21 +1,27 @@
 using Godot;
+using PhantomCamera;
 
-/// <summary>Moves the camera target in both phases and shows the general only during LiveLayer.</summary>
-public partial class PlayerController : CameraMoveFollow
+/// <summary>Moves the visible general in LiveLayer, independently of camera travel limits.</summary>
+public partial class PlayerController : CharacterBody2D
 {
     private static readonly StringName IdleAnimation = "Idle";
     private static readonly StringName WalkAnimation = "Walk";
 
+    [Export] public float Speed { get; set; } = 400f;
     [Export] public AnimatedSprite2D CharacterSprite { get; set; }
+    [Export] public CameraMoveFollow FightCameraTarget { get; set; }
+
+    private PhantomCamera2D _phantomCamera;
 
     public override void _Ready()
     {
-        base._Ready();
         CharacterSprite ??= GetNodeOrNull<AnimatedSprite2D>("AnimatedSprite2D");
+        FightCameraTarget ??= GetNodeOrNull<CameraMoveFollow>("../FightCameraTarget");
+        _phantomCamera = GetNodeOrNull<Node2D>("../PhantomCamera2D")?.AsPhantomCamera2D();
 
-        if (CharacterSprite == null)
+        if (CharacterSprite == null || FightCameraTarget == null || _phantomCamera == null)
         {
-            GD.PushError($"{Name} needs an AnimatedSprite2D child.");
+            GD.PushError($"{Name} needs an AnimatedSprite2D, FightCameraTarget, and PhantomCamera2D.");
             return;
         }
 
@@ -39,22 +45,35 @@ public partial class PlayerController : CameraMoveFollow
     public override void _PhysicsProcess(double delta)
     {
         GameState state = GameManager.Instance?.CurrentState ?? GameState.Start;
-        if (state != GameState.LiveLayer && state != GameState.FightLayer)
+        if (state != GameState.LiveLayer)
         {
             Velocity = Vector2.Zero;
             return;
         }
 
-        base._PhysicsProcess(delta);
-        if (state == GameState.LiveLayer)
-            UpdateAnimation();
+        Velocity = Input.GetVector(
+            "move_left", "move_right", "move_up", "move_down") * Speed;
+        MoveAndSlide();
+        UpdateAnimation();
     }
 
-    private void OnStateChanged(GameState previousState, GameState currentState) =>
+    private void OnStateChanged(GameState previousState, GameState currentState)
+    {
+        if (currentState == GameState.FightLayer && previousState != GameState.Pause)
+            FightCameraTarget.GlobalPosition = GlobalPosition;
+
         ApplyState(currentState);
+    }
 
     private void ApplyState(GameState state)
     {
+        // Physical world blockers only constrain the visible general in LiveLayer.
+        if (state != GameState.Pause)
+            CollisionMask = state == GameState.LiveLayer ? 1u << 1 : 0u;
+
+        if (state != GameState.Pause && _phantomCamera != null)
+            _phantomCamera.FollowTarget = state == GameState.FightLayer ? FightCameraTarget : this;
+
         if (CharacterSprite == null)
             return;
 

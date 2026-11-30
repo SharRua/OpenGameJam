@@ -12,6 +12,8 @@
 [ext_resource type="Resource" path="res://Resource/Building/HeadquartersData.tres" id="10_0sxm5"]
 [ext_resource type="PackedScene" uid="uid://bhenj15wk37id" path="res://Scene/YongchangFortressMap.tscn" id="10_7y4ci"]
 [ext_resource type="Texture2D" uid="uid://dwp1tyfnhw08p" path="res://Art/Buildings/AncestralHall_256.png" id="11_hspdg"]
+[ext_resource type="PackedScene" path="res://Scene/UI/DialogueUI.tscn" id="12_dialogue"]
+[ext_resource type="Script" uid="uid://dgv36y2xgh0a1" path="res://Scripts/Camera/CameraMoveFollow.cs" id="13_fight_target"]
 
 [sub_resource type="Resource" id="Resource_ow1sv"]
 script = ExtResource("2_3amdw")
@@ -21,6 +23,9 @@ size = Vector2(3844.8, 4608)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7y4ci"]
 radius = 12.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_headquarters"]
+size = Vector2(180, 150)
 
 [node name="Main" type="Node2D" unique_id=2067297367]
 
@@ -82,6 +87,7 @@ shape = SubResource("RectangleShape2D_f6udf")
 process_priority = 100
 position = Vector2(-413, -35)
 scale = Vector2(1.5, 1.5)
+collision_mask = 0
 script = ExtResource("6_c2iwn")
 Speed = 600.0
 
@@ -96,6 +102,11 @@ autoplay = "Idle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1870660823]
 position = Vector2(0, -12)
 shape = SubResource("CircleShape2D_7y4ci")
+
+[node name="FightCameraTarget" type="Node2D" parent="." unique_id=378907]
+position = Vector2(-413, -35)
+script = ExtResource("13_fight_target")
+Speed = 600.0
 
 [node name="BuildManager" type="Node" parent="." unique_id=6435246]
 script = ExtResource("7_ow1sv")
@@ -112,4 +123,14 @@ Data = ExtResource("10_0sxm5")
 texture_filter = 1
 texture = ExtResource("11_hspdg")
 
+[node name="LiveObstacle" type="StaticBody2D" parent="Buildings/Headquarters" unique_id=19690272]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Buildings/Headquarters/LiveObstacle" unique_id=1770499436]
+position = Vector2(0, 35)
+shape = SubResource("RectangleShape2D_headquarters")
+
 [node name="YongchangFortressMap" parent="." unique_id=239278676 instance=ExtResource("10_7y4ci")]
+
+[node name="DialogueUI" parent="." unique_id=1885950285 instance=ExtResource("12_dialogue")]

@@ -1,6 +1,7 @@
 using Godot;
 
-public partial class CameraMoveFollow : CharacterBody2D
+/// <summary>Moves only the FightLayer camera target; never changes the player position.</summary>
+public partial class CameraMoveFollow : Node2D
 {
     [Export]
     public float Speed { get; set; } = 400f;
@@ -22,15 +23,19 @@ public partial class CameraMoveFollow : CharacterBody2D
 
     public override void _PhysicsProcess(double delta)
     {
-        Velocity = Input.GetVector(
-            "move_left", "move_right", "move_up", "move_down") * Speed;
+        if (GameManager.Instance?.CurrentState != GameState.FightLayer)
+            return;
 
-        MoveAndSlide();
+        GlobalPosition += Input.GetVector(
+            "move_left", "move_right", "move_up", "move_down") * Speed * (float)delta;
         KeepFollowPointInsideCameraTravel();
     }
 
     public override void _Process(double delta)
     {
+        if (GameManager.Instance?.CurrentState != GameState.FightLayer)
+            return;
+
         // The camera interpolates zoom each rendered frame, so update the limit here too.
         KeepFollowPointInsideCameraTravel();
     }

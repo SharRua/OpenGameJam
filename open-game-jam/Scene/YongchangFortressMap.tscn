@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cuafo6pr0doqe" path="res://Scripts/Core/YongchangFortressMap.cs" id="1_dgnr1"]
 [ext_resource type="TileSet" uid="uid://c4vja1ehhkn1q" path="res://Art/YongchangFortress/YongchangFortressTileset.tres" id="2_bmejx"]
+[ext_resource type="Script" path="res://Scripts/Core/FortressObstacles.cs" id="3_obstacles"]
 
 [node name="YongchangFortressMap" type="Node2D" unique_id=239278676]
 rotation = 1.5707964
@@ -15,6 +16,11 @@ tile_map_data = PackedByteArray("AAD7//j/AAAGAAcAAAD8//j/AAAGAAcAAAD9//j/AAAGAAc
 tile_set = ExtResource("2_bmejx")
 
 [node name="Soldiers" type="Node2D" parent="." unique_id=721188527]
+
+[node name="LiveObstacles" type="StaticBody2D" parent="MapTiles"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_obstacles")
 
 [node name="HeadquartersTiles" type="TileMapLayer" parent="." unique_id=1789483684]
 z_index = -1

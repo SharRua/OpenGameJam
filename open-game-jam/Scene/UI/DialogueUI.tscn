@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/DialogueController.cs" id="1_dialogue"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialogue"]
+bg_color = Color(0.06, 0.08, 0.09, 0.95)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.72, 0.54, 0.29, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="DialogueUI" type="CanvasLayer"]
+layer = 100
+script = ExtResource("1_dialogue")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchor_left = 0.08
+anchor_top = 0.69
+anchor_right = 0.92
+anchor_bottom = 0.96
+theme_override_styles/panel = SubResource("StyleBoxFlat_dialogue")
+
+[node name="Margin" type="MarginContainer" parent="Root/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 16
+
+[node name="Columns" type="HBoxContainer" parent="Root/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 26
+
+[node name="Portrait" type="TextureRect" parent="Root/Panel/Margin/Columns"]
+custom_minimum_size = Vector2(170, 170)
+layout_mode = 2
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextColumn" type="VBoxContainer" parent="Root/Panel/Margin/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="SpeakerName" type="Label" parent="Root/Panel/Margin/Columns/TextColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.83, 0.52, 1)
+theme_override_font_sizes/font_size = 36
+text = "说话者"
+
+[node name="Content" type="Label" parent="Root/Panel/Margin/Columns/TextColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.95, 0.94, 0.88, 1)
+theme_override_font_sizes/font_size = 31
+text = "对话内容"
+autowrap_mode = 3
+
+[node name="Hint" type="Label" parent="Root/Panel/Margin/Columns/TextColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.69, 0.61, 1)
+theme_override_font_sizes/font_size = 20
+text = "空格：显示全部 / 下一句"
+horizontal_alignment = 2

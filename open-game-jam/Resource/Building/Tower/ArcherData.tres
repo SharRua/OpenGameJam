@@ -1,15 +1,8 @@
-[gd_resource type="Resource" script_class="TowerData" format=3]
+[gd_resource type="Resource" script_class="TowerData" format=3 uid="uid://twut24np5qgl"]
 
-[ext_resource type="Script" path="res://Scripts/Data/TowerData.cs" id="1_tower"]
+[ext_resource type="Script" uid="uid://c3gdph0dohua7" path="res://Scripts/Data/BuildingSkillData.cs" id="1_0n28q"]
+[ext_resource type="Script" uid="uid://dtud22w663nqu" path="res://Scripts/Data/TowerData.cs" id="1_tower"]
 
 [resource]
 script = ExtResource("1_tower")
 DisplayName = "Archer"
-MaxHealth = 100
-BuildCost = 50
-StartingLevel = 1
-SilverCost = 50
-Damage = 10.0
-AttackInterval = 1.0
-AttackRangeRadius = 150.0
-AttackAreaRadius = 50.0

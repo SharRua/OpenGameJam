@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DialogueSpeakerData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Data/DialogueSpeakerData.cs" id="1_speaker"]
+[ext_resource type="Texture2D" path="res://Art/Player/General_32.png" id="2_portrait"]
+
+[resource]
+script = ExtResource("1_speaker")
+SpeakerName = "将军"
+Portrait = ExtResource("2_portrait")
