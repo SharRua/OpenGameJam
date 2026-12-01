@@ -1,0 +1,107 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bkvb3b8388ewq"]
+
+[ext_resource type="Texture2D" uid="uid://fwh8yip2bheh" path="res://Art/Military/WaistSaber/WaistSaber_Idle.png" id="1_idle"]
+[ext_resource type="Texture2D" uid="uid://ufcdo8f2bsg2" path="res://Art/Military/WaistSaber/WaistSaber_Move.png" id="2_move"]
+[ext_resource type="Texture2D" uid="uid://h6fpakc1s5ux" path="res://Art/Military/WaistSaber/WaistSaber_Attack.png" id="3_attack"]
+
+[sub_resource type="AtlasTexture" id="Attack_0"]
+atlas = ExtResource("3_attack")
+region = Rect2(0, 0, 528, 745)
+
+[sub_resource type="AtlasTexture" id="Attack_1"]
+atlas = ExtResource("3_attack")
+region = Rect2(528, 0, 528, 745)
+
+[sub_resource type="AtlasTexture" id="Attack_2"]
+atlas = ExtResource("3_attack")
+region = Rect2(1056, 0, 527, 745)
+
+[sub_resource type="AtlasTexture" id="Attack_3"]
+atlas = ExtResource("3_attack")
+region = Rect2(1583, 0, 528, 745)
+
+[sub_resource type="AtlasTexture" id="Idle_0"]
+atlas = ExtResource("1_idle")
+region = Rect2(0, 0, 527, 745)
+
+[sub_resource type="AtlasTexture" id="Idle_1"]
+atlas = ExtResource("1_idle")
+region = Rect2(527, 0, 527, 745)
+
+[sub_resource type="AtlasTexture" id="Idle_2"]
+atlas = ExtResource("1_idle")
+region = Rect2(1054, 0, 527, 745)
+
+[sub_resource type="AtlasTexture" id="Idle_3"]
+atlas = ExtResource("1_idle")
+region = Rect2(1581, 0, 528, 745)
+
+[sub_resource type="AtlasTexture" id="Move_0"]
+atlas = ExtResource("2_move")
+region = Rect2(0, 0, 527, 745)
+
+[sub_resource type="AtlasTexture" id="Move_1"]
+atlas = ExtResource("2_move")
+region = Rect2(527, 0, 528, 745)
+
+[sub_resource type="AtlasTexture" id="Move_2"]
+atlas = ExtResource("2_move")
+region = Rect2(1055, 0, 527, 745)
+
+[sub_resource type="AtlasTexture" id="Move_3"]
+atlas = ExtResource("2_move")
+region = Rect2(1582, 0, 528, 745)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Attack_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Attack_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Attack_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Attack_3")
+}],
+"loop": 0,
+"name": &"Attack",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Idle_3")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Move_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Move_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Move_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Move_3")
+}],
+"loop": 1,
+"name": &"Move",
+"speed": 8.0
+}]

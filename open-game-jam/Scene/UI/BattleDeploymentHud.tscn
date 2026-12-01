@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/BattleDeploymentHud.cs" id="1_hud"]
+[ext_resource type="Resource" path="res://Resource/Military/ArcherCarried.tres" id="2_archer"]
+[ext_resource type="Resource" path="res://Resource/Military/WaistSaberCarried.tres" id="3_saber"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar"]
+bg_color = Color(0.95, 0.92, 0.84, 0.97)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.34, 0.30, 0.23, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="BattleDeploymentHud" type="CanvasLayer"]
+layer = 90
+script = ExtResource("1_hud")
+CarriedUnits = Array[Resource]([ExtResource("2_archer"), ExtResource("3_saber")])
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchor_left = 0.025
+anchor_top = 0.855
+anchor_right = 0.975
+anchor_bottom = 0.985
+theme_override_styles/panel = SubResource("StyleBoxFlat_bar")
+
+[node name="Margin" type="MarginContainer" parent="Root/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 13
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 13
+theme_override_constants/margin_bottom = 8
+
+[node name="Column" type="VBoxContainer" parent="Root/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Header" type="HBoxContainer" parent="Root/Panel/Margin/Column"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Root/Panel/Margin/Column/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22, 0.27, 0.24, 1)
+theme_override_font_sizes/font_size = 25
+text = "携带兵种"
+
+[node name="Status" type="Label" parent="Root/Panel/Margin/Column/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.35, 0.36, 0.31, 1)
+theme_override_font_sizes/font_size = 19
+text = "选择兵种后点击城墙部署格"
+horizontal_alignment = 2
+
+[node name="Slots" type="HBoxContainer" parent="Root/Panel/Margin/Column"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 9

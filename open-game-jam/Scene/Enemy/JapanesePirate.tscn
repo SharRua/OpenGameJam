@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Core/Enemy.cs" id="1_enemy"]
+[ext_resource type="Resource" path="res://Resource/Enemy/Japanesepirates.tres" id="2_data"]
+[ext_resource type="Texture2D" path="res://Art/Enemy/Enemy_Character.png" id="3_sprite"]
+
+[node name="JapanesePirate" type="Node2D"]
+script = ExtResource("1_enemy")
+Data = ExtResource("2_data")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("3_sprite")
