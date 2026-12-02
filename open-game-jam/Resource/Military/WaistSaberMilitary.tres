@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="Military" format=3]
+[gd_resource type="Resource" script_class="Military" format=3 uid="uid://c3nt3orajq5xw"]
 
-[ext_resource type="Script" path="res://Scripts/Data/Military.cs" id="1_military"]
+[ext_resource type="Script" uid="uid://5ns7fe3chd74" path="res://Scripts/Data/Military.cs" id="1_military"]
 
 [resource]
 script = ExtResource("1_military")
@@ -10,3 +10,4 @@ AttackRange = 145.0
 MoveSpeed = 180.0
 MoveRange = 500.0
 MaxHealth = 120
+MilitaryPay = 20

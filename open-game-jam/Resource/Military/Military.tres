@@ -10,3 +10,4 @@ AttackRange = 150.0
 MoveSpeed = 160.0
 MoveRange = 450.0
 MaxHealth = 100
+MilitaryPay = 10

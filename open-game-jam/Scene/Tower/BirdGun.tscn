@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Core/Tower.cs" id="1_tower"]
+[ext_resource type="Resource" path="res://Resource/Building/Tower/BirdGunData.tres" id="2_data"]
+[ext_resource type="SpriteFrames" path="res://Art/Tower/BirdGun/BirdGunAnimations.tres" id="3_frames"]
+
+[sub_resource type="CircleShape2D" id="1_range"]
+
+[sub_resource type="CircleShape2D" id="2_area"]
+
+[node name="BirdGun" type="Node2D"]
+script = ExtResource("1_tower")
+Data = ExtResource("2_data")
+
+[node name="Range" type="Area2D" parent="."]
+
+[node name="Attack range" type="CollisionShape2D" parent="Range"]
+shape = SubResource("1_range")
+
+[node name="Attack Area" type="CollisionShape2D" parent="Range"]
+shape = SubResource("2_area")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(0.35, 0.35)
+sprite_frames = ExtResource("3_frames")
+animation = &"Idle"
+autoplay = "Idle"

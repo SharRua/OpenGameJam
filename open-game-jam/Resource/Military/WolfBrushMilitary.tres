@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WolfBrushData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Data/WolfBrushData.cs" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+AttackInterval = 1.4
+AttackDamage = 10.0
+AttackRange = 165.0
+MoveSpeed = 155.0
+MoveRange = 500.0
+MaxHealth = 150
+MilitaryPay = 25
+BlockCapacity = 2

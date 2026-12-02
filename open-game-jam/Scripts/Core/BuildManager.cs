@@ -6,7 +6,7 @@ public partial class BuildManager : Node
     [Export] public BuildGrid Grid { get; set; }
     [Export] public Node2D BuildingsRoot { get; set; }
     [Export] public Headquarters Headquarters { get; set; }
-    [Export] public PackedScene ArcherScene { get; set; }
+    [Export] public YongchangFortressMap FortressMap { get; set; }
 
     private static readonly Vector2I ArcherFootprint = new(1, 1);
     private readonly Dictionary<Vector2I, Tower> _towersByCell = new();
@@ -17,10 +17,10 @@ public partial class BuildManager : Node
         Grid ??= GetNodeOrNull<BuildGrid>("../BuildGrid");
         BuildingsRoot ??= GetNodeOrNull<Node2D>("../Buildings");
         Headquarters ??= GetNodeOrNull<Headquarters>("../Buildings/Headquarters");
-        ArcherScene ??= GD.Load<PackedScene>("res://Scripts/Core/Archer.tscn");
-
-        if (Grid == null || BuildingsRoot == null || Headquarters == null || ArcherScene == null)
-            GD.PushError("BuildManager needs BuildGrid, Buildings, Headquarters, and Archer.tscn.");
+        FortressMap ??= GetNodeOrNull<YongchangFortressMap>("../YongchangFortressMap");
+        if (Grid == null || BuildingsRoot == null || Headquarters == null ||
+            FortressMap == null)
+            GD.PushError("BuildManager needs BuildGrid, Buildings, Headquarters, and YongchangFortressMap.");
     }
 
     public override void _Process(double delta)
@@ -41,7 +41,8 @@ public partial class BuildManager : Node
         if (@event is not InputEventMouseButton button || !button.Pressed)
             return;
 
-        if (Grid == null || BuildingsRoot == null || Headquarters == null || ArcherScene == null)
+        if (Grid == null || BuildingsRoot == null || Headquarters == null ||
+            FortressMap == null)
             return;
 
         if (_editingTower != null)
@@ -64,8 +65,8 @@ public partial class BuildManager : Node
             return;
         }
 
-        if (button.ButtonIndex != MouseButton.Left &&
-            button.ButtonIndex != MouseButton.Right)
+        if (button.ButtonIndex != MouseButton.Left ||
+            GetNodeOrNull<BattleDeploymentHud>("../BattleDeploymentHud")?.SelectedIndex >= 0)
             return;
 
         Vector2 worldPosition = ToWorld(button.Position);
@@ -83,12 +84,13 @@ public partial class BuildManager : Node
             GetViewport().SetInputAsHandled();
             return;
         }
+    }
 
-        if (button.ButtonIndex == MouseButton.Right)
-        {
-            GetViewport().SetInputAsHandled();
-            TryBuildTower(ArcherScene, cell);
-        }
+    public void CancelAttackAreaEditing()
+    {
+        if (GodotObject.IsInstanceValid(_editingTower))
+            _editingTower.CancelAttackAreaSetting();
+        _editingTower = null;
     }
 
     private Vector2 ToWorld(Vector2 viewportPosition) =>
@@ -97,8 +99,15 @@ public partial class BuildManager : Node
     public bool TryBuildTower(PackedScene towerScene, Vector2I cell)
     {
         if (Grid == null || BuildingsRoot == null ||
-            !GodotObject.IsInstanceValid(Headquarters) || towerScene == null)
+            !GodotObject.IsInstanceValid(Headquarters) || FortressMap == null ||
+            towerScene == null)
             return false;
+
+        if (!FortressMap.CanDeployTower(Grid.CellToWorldCenter(cell)))
+        {
+            GD.Print($"Cannot build tower in cell {cell}: only marked wall platforms allow towers.");
+            return false;
+        }
 
         if (!Grid.CanPlace(cell, ArcherFootprint))
         {
@@ -114,10 +123,10 @@ public partial class BuildManager : Node
             return false;
         }
 
-        if (tower.TowerStats is not TowerData stats || stats.SilverCost < 0)
+        if (tower.TowerStats is not TowerData stats || stats.SilverCost < 0 || stats.MilitaryPay < 0)
         {
             tower.Free();
-            GD.PushError("The selected tower needs TowerData with a nonnegative SilverCost.");
+            GD.PushError("The selected tower needs TowerData with nonnegative SilverCost and MilitaryPay.");
             return false;
         }
 
@@ -127,11 +136,11 @@ public partial class BuildManager : Node
             return false;
         }
 
-        if (!Headquarters.TrySpendSilver(stats.SilverCost))
+        if (!Headquarters.TrySpendResources(stats.SilverCost, stats.MilitaryPay))
         {
             Grid.Release(cell, ArcherFootprint);
             tower.Free();
-            GD.Print($"Cannot build {stats.DisplayName}: need {stats.SilverCost} silver, have {Headquarters.Silver}.");
+            GD.Print($"Cannot build {stats.DisplayName}: need {stats.SilverCost} silver and {stats.MilitaryPay} army pay; have {Headquarters.Silver} silver and {Headquarters.ArmyPay} army pay.");
             return false;
         }
 
@@ -149,7 +158,7 @@ public partial class BuildManager : Node
         };
 
         tower.OnPlaced();
-        GD.Print($"Built {stats.DisplayName} in cell {cell} at {tower.GlobalPosition} for {stats.SilverCost} silver.");
+        GD.Print($"Built {stats.DisplayName} in cell {cell} at {tower.GlobalPosition} for {stats.SilverCost} silver and {stats.MilitaryPay} army pay.");
         return true;
     }
 }

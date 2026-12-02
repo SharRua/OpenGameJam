@@ -3,6 +3,11 @@
 [ext_resource type="Script" path="res://Scripts/UI/BattleDeploymentHud.cs" id="1_hud"]
 [ext_resource type="Resource" path="res://Resource/Military/ArcherCarried.tres" id="2_archer"]
 [ext_resource type="Resource" path="res://Resource/Military/WaistSaberCarried.tres" id="3_saber"]
+[ext_resource type="Resource" path="res://Resource/Military/ShieldInfantryCarried.tres" id="4_shield"]
+[ext_resource type="Resource" path="res://Resource/Military/WolfBrushCarried.tres" id="5_wolf"]
+[ext_resource type="Resource" path="res://Resource/Military/SpearCarried.tres" id="6_spear"]
+[ext_resource type="Resource" path="res://Resource/Military/BirdGunCarried.tres" id="7_bird"]
+[ext_resource type="Resource" path="res://Resource/Military/TigerCannonCarried.tres" id="8_cannon"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar"]
 bg_color = Color(0.95, 0.92, 0.84, 0.97)
@@ -19,7 +24,7 @@ corner_radius_bottom_left = 12
 [node name="BattleDeploymentHud" type="CanvasLayer"]
 layer = 90
 script = ExtResource("1_hud")
-CarriedUnits = Array[Resource]([ExtResource("2_archer"), ExtResource("3_saber")])
+CarriedUnits = Array[Resource]([ExtResource("2_archer"), ExtResource("3_saber"), ExtResource("4_shield"), ExtResource("5_wolf"), ExtResource("6_spear"), ExtResource("7_bird"), ExtResource("8_cannon")])
 
 [node name="Root" type="Control" parent="."]
 layout_mode = 3

@@ -104,7 +104,19 @@ public partial class MilitaryUnit : Node2D
         while (remaining > 0f && IsMoving)
         {
             Vector2 next = _path[_pathIndex];
+            float horizontalDirection = next.X - GlobalPosition.X;
+            if (_sprite != null && Mathf.Abs(horizontalDirection) > 0.01f)
+                _sprite.FlipH = horizontalDirection < 0f;
             float distance = GlobalPosition.DistanceTo(next);
+            Vector2 stepEnd = GlobalPosition.MoveToward(next, Mathf.Min(remaining, distance));
+            if (FortressMap != null && !FortressMap.HasClearPath(GlobalPosition, stepEnd))
+            {
+                FortressMap.StopSoldierMovement(this);
+                _path.Clear();
+                _pathIndex = 0;
+                PlayMovementAnimation();
+                return;
+            }
             if (distance <= remaining)
             {
                 GlobalPosition = next;

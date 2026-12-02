@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BirdGunData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Data/BirdGunData.cs" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+DisplayName = "鸟铳手"
+MaxHealth = 80
+SilverCost = 100
+MilitaryPay = 40
+Damage = 65.0
+AttackInterval = 1.8
+AttackRangeRadius = 700.0
+AttackAreaRadius = 45.0
+ArmorPenetration = 0.6

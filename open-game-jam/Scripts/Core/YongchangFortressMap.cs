@@ -5,6 +5,8 @@ using Godot;
 public partial class YongchangFortressMap : Node2D
 {
     [Export] public TileMapLayer MapTiles { get; set; }
+    [Export(PropertyHint.Range, "1,6,1")]
+    public int MilitaryWallDistanceCells { get; set; } = 2;
     private const float Tile = 256f;
     private const float Step = 64f;
     private static readonly Vector2I FirstCell = new(-5, -8);
@@ -13,18 +15,14 @@ public partial class YongchangFortressMap : Node2D
         new(1, 0), new(-1, 0), new(0, 1), new(0, -1),
         new(1, 1), new(1, -1), new(-1, 1), new(-1, -1)
     };
-    private static readonly (float x, float y)[] Houses =
-    {
-        (665, 920), (1120, 910), (1700, 920), (2140, 920),
-        (665, 1430), (1130, 1480), (1690, 1480), (2140, 1430),
-        (665, 2870), (1120, 2860), (1700, 2860), (2140, 2870),
-        (665, 3390), (1130, 3370), (1690, 3370), (2140, 3390)
-    };
     private readonly HashSet<Vector2I> _occupiedSoldierCells = new();
+    private readonly HashSet<Vector2I> _wallCells = new();
     private readonly Dictionary<MilitaryUnit, Vector2I> _soldierCells = new();
     private Rect2I _navigationGridRect;
     private CollisionShape2D _headquartersObstacle;
+    private BuildGrid _buildGrid;
     private bool _showDeploymentSlots;
+    private DeploymentKind _previewKind;
 
     public override void _Ready()
     {
@@ -34,9 +32,16 @@ public partial class YongchangFortressMap : Node2D
             Rect2I used = MapTiles.GetUsedRect();
             _navigationGridRect = new Rect2I(
                 (used.Position - FirstCell) * 4, used.Size * 4);
+            foreach (Vector2I cell in MapTiles.GetUsedCells())
+            {
+                TileData tile = MapTiles.GetCellTileData(cell);
+                if (tile != null && tile.GetCustomData("IsWallPlatform").AsBool())
+                    _wallCells.Add(cell);
+            }
         }
         _headquartersObstacle = GetNodeOrNull<CollisionShape2D>(
             "../Buildings/Headquarters/LiveObstacle/CollisionShape2D");
+        _buildGrid = GetNodeOrNull<BuildGrid>("../BuildGrid");
     }
 
     public Vector2I WorldToCell(Vector2 worldPosition) =>
@@ -51,43 +56,64 @@ public partial class YongchangFortressMap : Node2D
     private Vector2 AtlasToWorld(Vector2 atlasPosition) =>
         MapTiles.ToGlobal(MapTiles.MapToLocal(FirstCell) - Vector2.One * Tile / 2f + atlasPosition);
 
-    public bool CanDeploySoldier(Vector2 worldPosition) => CanDeploySoldier(WorldToCell(worldPosition));
-    public bool CanDeploySoldier(Vector2I cell) =>
-        MapTiles != null && MapTiles.GetCellSourceId(cell) >= 0 &&
-        IsWorldWalkable(CellToWorldCenter(cell));
+    public bool CanDeployTower(Vector2 worldPosition)
+    {
+        if (MapTiles == null)
+            return false;
+        Vector2I cell = WorldToCell(worldPosition);
+        TileData tile = MapTiles.GetCellTileData(cell);
+        return _wallCells.Contains(cell) && tile != null &&
+               tile.GetCustomData("CanDeploySoldier").AsBool();
+    }
+
+    public bool CanDeploySoldier(Vector2 worldPosition)
+    {
+        if (MapTiles == null || !CanDeploySoldier(WorldToCell(worldPosition)))
+            return false;
+        return IsWorldWalkable(worldPosition) &&
+               !FortressObstacles.BlocksAt(MapTiles, worldPosition, includeWalls: true);
+    }
+
+    public bool CanDeploySoldier(Vector2I cell)
+    {
+        if (MapTiles == null || MapTiles.GetCellSourceId(cell) != 0 ||
+            _wallCells.Contains(cell) || !IsNearWall(cell))
+            return false;
+        TileData tile = MapTiles.GetCellTileData(cell);
+        Vector2 center = CellToWorldCenter(cell);
+        return tile != null && !tile.GetCustomData("IsWallPlatform").AsBool() &&
+               IsWorldWalkable(center) &&
+               !FortressObstacles.BlocksAt(MapTiles, center, includeWalls: true);
+    }
+
+    private bool IsNearWall(Vector2I cell)
+    {
+        for (int y = -MilitaryWallDistanceCells; y <= MilitaryWallDistanceCells; y++)
+        for (int x = -MilitaryWallDistanceCells; x <= MilitaryWallDistanceCells; x++)
+        {
+            if (_wallCells.Contains(cell + new Vector2I(x, y)))
+                return true;
+        }
+        return false;
+    }
 
     public bool IsSoldierCellAvailable(Vector2I cell) =>
         CanDeploySoldier(cell) && !_occupiedSoldierCells.Contains(cell);
 
-    /// <summary>Soldiers can stand on walls, but not in water, houses or the headquarters.</summary>
+    public bool IsSoldierPositionAvailable(Vector2 worldPosition) =>
+        CanDeploySoldier(worldPosition) &&
+        !_occupiedSoldierCells.Contains(WorldToCell(worldPosition));
+
+    public bool IsTowerPositionAvailable(Vector2 worldPosition) =>
+        _buildGrid != null && CanDeployTower(worldPosition) &&
+        _buildGrid.CanPlace(_buildGrid.WorldToCell(worldPosition), Vector2I.One);
+
+    /// <summary>Soldiers can use gate openings and bridges, but cannot cross walls or other obstacles.</summary>
     public bool IsWorldWalkable(Vector2 worldPosition)
     {
-        if (MapTiles == null || MapTiles.GetCellSourceId(WorldToCell(worldPosition)) < 0)
+        if (MapTiles == null || MapTiles.GetCellSourceId(WorldToCell(worldPosition)) != 0 ||
+            FortressObstacles.BlocksAt(MapTiles, worldPosition, includeWalls: true))
             return false;
-        Vector2 p = WorldToAtlas(worldPosition);
-        float x = p.X;
-        float y = p.Y;
-        if (x < 0 || x >= 11 * Tile || y < 0 || y >= 17 * Tile)
-            return MapTiles.GetCellAtlasCoords(WorldToCell(worldPosition)) == new Vector2I(6, 7);
-        // The four approaches to the fortress are the only crossings of the moat.
-        if ((y < Tile || y >= 16 * Tile) && (x < 1298 || x > 1518))
-            return false;
-        if (x < Tile && y >= Tile && y < 16 * Tile && (y < 2066 || y > 2286))
-            return false;
-        if (x >= 10 * Tile && y >= Tile && y < 16 * Tile && (y < 2106 || y > 2246))
-            return false;
-        // Three bridges cross each of the two inner canals.
-        if (y >= 2 * Tile && y < 15 * Tile &&
-            (Mathf.Abs(x - 896f) < 47f || Mathf.Abs(x - 1920f) < 47f) &&
-            Mathf.Abs(y - 1152f) > 70f && Mathf.Abs(y - 2176f) > 70f &&
-            Mathf.Abs(y - 3200f) > 70f)
-            return false;
-        foreach ((float hx, float hy) in Houses)
-        {
-            float halfWidth = hx is 665 or 2140 ? 72.5f : 92.5f;
-            if (x >= hx - halfWidth && x <= hx + halfWidth && y >= hy - 60f && y <= hy + 72f)
-                return false;
-        }
         if (_headquartersObstacle?.Shape is RectangleShape2D rectangle)
         {
             Vector2 local = _headquartersObstacle.ToLocal(worldPosition);
@@ -98,9 +124,10 @@ public partial class YongchangFortressMap : Node2D
         return true;
     }
 
-    public void SetDeploymentPreview(bool visible)
+    public void SetDeploymentPreview(bool visible, DeploymentKind kind = DeploymentKind.Military)
     {
         _showDeploymentSlots = visible;
+        _previewKind = kind;
         QueueRedraw();
     }
 
@@ -108,13 +135,15 @@ public partial class YongchangFortressMap : Node2D
     {
         if (!_showDeploymentSlots || MapTiles?.TileSet == null)
             return;
-        Vector2 tileSize = MapTiles.TileSet.TileSize;
         foreach (Vector2I cell in MapTiles.GetUsedCells())
         {
-            if (!IsSoldierCellAvailable(cell))
+            Vector2 worldCenter = CellToWorldCenter(cell);
+            if (_previewKind == DeploymentKind.Tower
+                ? !IsTowerPositionAvailable(worldCenter)
+                : !IsSoldierCellAvailable(cell))
                 continue;
-            Vector2 center = ToLocal(CellToWorldCenter(cell));
-            Rect2 rect = new(center - tileSize / 2f, tileSize);
+            Vector2 center = ToLocal(worldCenter);
+            Rect2 rect = new(center - Vector2.One * 42f, Vector2.One * 84f);
             DrawRect(rect, new Color(0.18f, 0.85f, 0.52f, 0.2f), true);
             DrawRect(rect, new Color(0.26f, 1f, 0.57f, 0.8f), false, 5f);
         }
@@ -125,13 +154,20 @@ public partial class YongchangFortressMap : Node2D
         if (soldierScene == null || MapTiles == null)
             return null;
         Vector2I cell = WorldToCell(worldPosition);
-        if (!IsSoldierCellAvailable(cell))
+        if (!IsSoldierPositionAvailable(worldPosition))
             return null;
         Node instance = soldierScene.Instantiate();
         if (instance is not MilitaryUnit soldier)
         {
             instance?.Free();
             GD.PushError("Soldier scene must have a MilitaryUnit root.");
+            return null;
+        }
+        Headquarters headquarters = GetNodeOrNull<Headquarters>("../Buildings/Headquarters");
+        if (soldier.Stats == null || soldier.Stats.MilitaryPay < 0 ||
+            headquarters == null || !headquarters.TrySpendArmyPay(soldier.Stats.MilitaryPay))
+        {
+            soldier.Free();
             return null;
         }
         Node2D soldiersRoot = GetNodeOrNull<Node2D>("Soldiers") ?? this;
@@ -220,6 +256,17 @@ public partial class YongchangFortressMap : Node2D
         return true;
     }
 
+    public void StopSoldierMovement(MilitaryUnit soldier)
+    {
+        if (soldier == null || !_soldierCells.TryGetValue(soldier, out Vector2I reserved))
+            return;
+        Vector2I actual = WorldToCell(soldier.GlobalPosition);
+        _occupiedSoldierCells.Remove(reserved);
+        _occupiedSoldierCells.Add(actual);
+        _soldierCells[soldier] = actual;
+        QueueRedraw();
+    }
+
     private static Vector2I GridId(Vector2 atlas) => new(
         Mathf.FloorToInt(atlas.X / Step), Mathf.FloorToInt(atlas.Y / Step));
 
@@ -227,7 +274,7 @@ public partial class YongchangFortressMap : Node2D
         _navigationGridRect.HasPoint(id) &&
         IsWorldWalkable(AtlasToWorld((Vector2)id * Step + Vector2.One * Step / 2f));
 
-    private bool HasClearPath(Vector2 from, Vector2 to)
+    public bool HasClearPath(Vector2 from, Vector2 to)
     {
         int samples = Mathf.Max(1, Mathf.CeilToInt(from.DistanceTo(to) / 20f));
         for (int i = 1; i <= samples; i++)

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="OpenGameJam"
-run/main_scene="uid://ci05lewl8r2n"
+run/main_scene="res://Scene/UI/MainMenu.tscn"
 config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
 

@@ -10,6 +10,8 @@ public partial class Headquarters : Building
     public int ArmyPay { get; private set; }
 
     private BuildGrid _grid;
+    private Sprite2D _sprite;
+    private Image _spriteImage;
     private Vector2I _reservedCell;
     private bool _hasReservedCell;
 
@@ -24,6 +26,8 @@ public partial class Headquarters : Building
         base._Ready();
         Silver = Mathf.Max(0, config.StartingSilver);
         ArmyPay = Mathf.Max(0, config.StartingArmyPay);
+        _sprite = GetNodeOrNull<Sprite2D>("Sprite2D");
+        _spriteImage = _sprite?.Texture?.GetImage();
 
         if (GameManager.Instance != null)
             GameManager.Instance.StateChanged += OnGameStateChanged;
@@ -46,20 +50,53 @@ public partial class Headquarters : Building
             _grid.Release(_reservedCell, Vector2I.One);
     }
 
+    public override void _UnhandledInput(InputEvent @event)
+    {
+        if (GameManager.Instance?.CurrentState != GameState.LiveLayer ||
+            @event is not InputEventMouseButton button || !button.Pressed ||
+            button.ButtonIndex != MouseButton.Left)
+            return;
+
+        Vector2 worldPosition = GetViewport().GetCanvasTransform().AffineInverse() * button.Position;
+        if (!IsArtworkAt(worldPosition))
+            return;
+
+        if (GameManager.Instance.EnterFightLayer())
+            GetViewport().SetInputAsHandled();
+    }
+
+    private bool IsArtworkAt(Vector2 worldPosition)
+    {
+        if (_spriteImage == null || _sprite == null)
+            return false;
+
+        Rect2 rect = _sprite.GetRect();
+        Vector2 local = _sprite.ToLocal(worldPosition);
+        if (!rect.HasPoint(local))
+            return false;
+
+        Vector2 imagePosition = (local - rect.Position) / rect.Size * _spriteImage.GetSize();
+        int x = Mathf.Clamp(Mathf.FloorToInt(imagePosition.X), 0, _spriteImage.GetWidth() - 1);
+        int y = Mathf.Clamp(Mathf.FloorToInt(imagePosition.Y), 0, _spriteImage.GetHeight() - 1);
+        return _spriteImage.GetPixel(x, y).A > 0.1f;
+    }
+
     public bool TrySpendSilver(int amount)
     {
-        if (amount < 0 || amount > Silver)
-            return false;
-        Silver -= amount;
-        EmitResourcesChanged();
-        return true;
+        return TrySpendResources(amount, 0);
     }
 
     public bool TrySpendArmyPay(int amount)
     {
-        if (amount < 0 || amount > ArmyPay)
+        return TrySpendResources(0, amount);
+    }
+
+    public bool TrySpendResources(int silver, int armyPay)
+    {
+        if (silver < 0 || armyPay < 0 || silver > Silver || armyPay > ArmyPay)
             return false;
-        ArmyPay -= amount;
+        Silver -= silver;
+        ArmyPay -= armyPay;
         EmitResourcesChanged();
         return true;
     }

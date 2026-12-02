@@ -23,7 +23,7 @@ script = ExtResource("2_3amdw")
 size = Vector2(3844.8, 4608)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7y4ci"]
-radius = 12.0
+radius = 21.61
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_headquarters"]
 size = Vector2(180, 150)
@@ -64,14 +64,6 @@ process_physics_priority = 300
 script = ExtResource("4_1xcnr")
 metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=741591076]
-visible = false
-scale = Vector2(15, 15)
-
-[node name="Polygon2D" type="Polygon2D" parent="Sprite2D" unique_id=2013681654]
-position = Vector2(3.8666663, -8.533334)
-polygon = PackedVector2Array(-94, -49, 87, -49, 87, 67, -94, 67)
-
 [node name="CameraBounds" type="Area2D" parent="." unique_id=881786860]
 visible = false
 collision_layer = 0
@@ -80,12 +72,12 @@ monitoring = false
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CameraBounds" unique_id=2046219475]
-visible = false
 scale = Vector2(1.8, 1.05)
 shape = SubResource("RectangleShape2D_f6udf")
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=2081116740]
 process_priority = 100
+z_index = 1
 position = Vector2(-413, -35)
 scale = Vector2(1.5, 1.5)
 collision_mask = 0
@@ -101,7 +93,7 @@ animation = &"Idle"
 autoplay = "Idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1870660823]
-position = Vector2(0, -12)
+position = Vector2(0, -30)
 shape = SubResource("CircleShape2D_7y4ci")
 
 [node name="FightCameraTarget" type="Node2D" parent="." unique_id=378907]

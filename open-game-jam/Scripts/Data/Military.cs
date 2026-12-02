@@ -10,4 +10,5 @@ public partial class Military : Resource
     [Export] public float MoveSpeed { get; set; } = 160f;
     [Export] public float MoveRange { get; set; } = 450f;
     [Export] public int MaxHealth { get; set; } = 100;
+    [Export] public int MilitaryPay { get; set; } = 10;
 }

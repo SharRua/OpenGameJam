@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ShieldInfantryData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Data/ShieldInfantryData.cs" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+AttackInterval = 1.25
+AttackDamage = 15.0
+AttackRange = 100.0
+MoveSpeed = 135.0
+MoveRange = 430.0
+MaxHealth = 260
+MilitaryPay = 35
+RangedBlockChance = 0.35
+FirearmDamageMultiplier = 1.5
