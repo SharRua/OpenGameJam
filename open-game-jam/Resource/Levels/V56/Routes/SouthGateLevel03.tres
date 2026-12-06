@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AttackRouteConfig" format=3]
+[ext_resource type="Script" path="res://Scripts/Data/AttackRouteConfig.cs" id="script"]
+[resource]
+script = ExtResource("script")
+RouteId = "SouthGate"
+DisplayName = "南门"
+Direction = 2
+Kind = 0
+HasAuthoredPath = true
+MovementSpeedMultiplier = 0.15
+SpawnWorldPosition = Vector2(0, 2700)
+WorldWaypoints = Array[Vector2]([Vector2(0, 1210), Vector2(0, 820), Vector2(0, 500), Vector2(0, 225)])

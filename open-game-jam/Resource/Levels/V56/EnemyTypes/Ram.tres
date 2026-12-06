@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnemyTypeConfig" format=3]
+[ext_resource type="Script" path="res://Scripts/Data/EnemyTypeConfig.cs" id="script"]
+[ext_resource type="PackedScene" path="res://Scene/Enemy/Ram.tscn" id="scene"]
+[ext_resource type="Resource" path="res://Resource/Levels/V56/Enemies/RamStats.tres" id="stats"]
+[resource]
+script = ExtResource("script")
+EnemyScene = ExtResource("scene")
+EnemyId = "ram"
+TableKey = "ram"
+DisplayName = "撞门车"
+Stats = ExtResource("stats")

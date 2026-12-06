@@ -1,4 +1,5 @@
 [gd_scene format=3]
+[ext_resource type="PackedScene" path="res://Scene/UI/UnitHealthBar.tscn" id="health_bar"]
 
 [ext_resource type="Script" path="res://Scripts/Core/Enemy.cs" id="1_enemy"]
 [ext_resource type="Resource" path="res://Resource/Enemy/Japanesepirates.tres" id="2_data"]
@@ -12,3 +13,5 @@ Data = ExtResource("2_data")
 texture_filter = 1
 scale = Vector2(0.35, 0.35)
 texture = ExtResource("3_sprite")
+
+[node name="UnitHealthBar" parent="." instance=ExtResource("health_bar")]

@@ -1,14 +1,18 @@
-[gd_resource type="Resource" script_class="WolfBrushData" format=3]
+[gd_resource type="Resource" script_class="WolfBrushData" format=3 uid="uid://bwa35knmyf8vq"]
 
-[ext_resource type="Script" path="res://Scripts/Data/WolfBrushData.cs" id="1_data"]
+[ext_resource type="Script" uid="uid://dmrny4rqmv3f8" path="res://Scripts/Data/WolfBrushData.cs" id="1_data"]
 
 [resource]
 script = ExtResource("1_data")
-AttackInterval = 1.4
-AttackDamage = 10.0
-AttackRange = 165.0
+AttackInterval = 1.5
+AttackDamage = 20.0
+AttackRange = 140.8
+AttackRangeDesignUnits = 2.2
+SplashRadiusDesignUnits = 1.5
+Armor = 1
+SlowAuraFraction = 0.5
+SlowAuraRadiusDesignUnits = 8.0
 MoveSpeed = 155.0
 MoveRange = 500.0
-MaxHealth = 150
-MilitaryPay = 25
-BlockCapacity = 2
+MaxHealth = 420
+MilitaryPay = 80

@@ -5,5 +5,13 @@
 
 [resource]
 script = ExtResource("1_tower")
-MilitaryPay = 30
-DisplayName = "Archer"
+MilitaryPay = 60
+Damage = 40.0
+AttackInterval = 1.2
+AttackRangeRadius = 1536.0
+AttackAreaRadius = 96.0
+AttackRangeDesignUnits = 24.0
+SplashRadiusDesignUnits = 1.5
+AutoTargetInRange = true
+DisplayName = "友方弓手"
+MaxHealth = 240

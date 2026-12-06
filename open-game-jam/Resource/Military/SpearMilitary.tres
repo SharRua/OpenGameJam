@@ -1,13 +1,18 @@
-[gd_resource type="Resource" script_class="Military" format=3]
+[gd_resource type="Resource" script_class="Military" format=3 uid="uid://cvx78wkapm3xq"]
 
-[ext_resource type="Script" path="res://Scripts/Data/Military.cs" id="1_data"]
+[ext_resource type="Script" uid="uid://5ns7fe3chd74" path="res://Scripts/Data/Military.cs" id="1_data"]
 
 [resource]
 script = ExtResource("1_data")
-AttackInterval = 0.65
-AttackDamage = 20.0
-AttackRange = 220.0
+AttackInterval = 1.2
+AttackDamage = 55.0
+AttackRange = 166.4
+AttackRangeDesignUnits = 2.6
+SplashRadiusDesignUnits = 1.5
+Armor = 2
+OnHitSlowFraction = 0.3
+OnHitSlowSeconds = 2.0
 MoveSpeed = 190.0
 MoveRange = 550.0
-MaxHealth = 125
-MilitaryPay = 25
+MaxHealth = 750
+MilitaryPay = 85

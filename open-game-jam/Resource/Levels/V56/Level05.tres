@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="BattleLevelConfig" format=3]
+[ext_resource type="Script" path="res://Scripts/Data/BattleLevelConfig.cs" id="level_script"]
+[ext_resource type="Resource" path="res://Resource/Levels/V56/Routes/SouthGate.tres" id="route_SouthGate"]
+[ext_resource type="Resource" path="res://Resource/Levels/V56/Routes/EastBridge.tres" id="route_EastBridge"]
+[ext_resource type="Resource" path="res://Resource/Levels/V56/Waves/Level05Wave01.tres" id="wave_1"]
+[ext_resource type="Resource" path="res://Resource/Levels/V56/Waves/Level05Wave02.tres" id="wave_2"]
+[ext_resource type="Resource" path="res://Resource/Levels/V56/Waves/Level05Wave03.tres" id="wave_3"]
+[ext_resource type="Resource" path="res://Resource/Levels/V56/Waves/Level05Wave04.tres" id="wave_4"]
+
+[resource]
+script = ExtResource("level_script")
+LevelId = "yongchang_v56_05"
+DisplayName = "永昌堡第5关"
+RulesVersion = 56
+ChapterNumber = 5
+MaxConcurrentRoutes = 2
+StartingArmyPay = 450
+GateMaxHealth = 2000
+MainWallHighSlots = 4
+EastWaterHighSlots = 3
+WestWaterHighSlots = 0
+GroundSlots = 4
+HeartTowerSlots = 2
+BreachCorridorSeconds = 6.0
+BridgeMaxHealth = 600
+BridgeCrossingSeconds = 12.0
+BridgeStartsBuilt = true
+BridgeOnlyCannonDamage = true
+BridgeCollapseKillsCrossers = true
+RemoveRamsOnGateBreak = true
+Routes = Array[Resource]([ExtResource("route_SouthGate"), ExtResource("route_EastBridge")])
+Waves = Array[Resource]([ExtResource("wave_1"), ExtResource("wave_2"), ExtResource("wave_3"), ExtResource("wave_4")])

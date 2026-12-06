@@ -89,6 +89,14 @@ public partial class FortressObstacles : StaticBody2D
         return false;
     }
 
+    public void SetGateCellOpen(Vector2I cell, bool open)
+    {
+        string suffix = $"_{cell.X}_{cell.Y}";
+        foreach (Node child in GetChildren())
+            if (child is CollisionShape2D shape && shape.Name.ToString().EndsWith(suffix))
+                shape.SetDeferred(CollisionShape2D.PropertyName.Disabled, open);
+    }
+
     private static void TransformTile(ref Vector2 offset, ref Vector2 size, int alternative)
     {
         if ((alternative & Transpose) != 0)

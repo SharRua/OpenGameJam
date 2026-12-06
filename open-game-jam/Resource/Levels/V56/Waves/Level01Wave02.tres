@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BattleWaveConfig" format=3 uid="uid://c57nuitt6rf4j"]
+
+[ext_resource type="Resource" uid="uid://j4cqmdih3sv" path="res://Resource/Levels/V56/EnemyTypes/Ashigaru.tres" id="enemy_Ashigaru"]
+[ext_resource type="Script" uid="uid://bse8edqxe7ny3" path="res://Scripts/Data/WaveEnemyGroupConfig.cs" id="group_script"]
+[ext_resource type="Resource" path="res://Resource/Levels/V56/Routes/SouthGateLevel01.tres" id="route_SouthGate"]
+[ext_resource type="Script" uid="uid://dem1hlja50dhn" path="res://Scripts/Data/BattleWaveConfig.cs" id="wave_script"]
+
+[sub_resource type="Resource" id="group_1"]
+script = ExtResource("group_script")
+EnemyType = ExtResource("enemy_Ashigaru")
+Route = ExtResource("route_SouthGate")
+Count = 3
+SpawnIntervalSeconds = 0.4
+SpawnTimingConfirmed = true
+
+[resource]
+script = ExtResource("wave_script")
+DisplayName = "第 2 波"
+MainDirection = 2
+Groups = Array[ExtResource("group_script")]([SubResource("group_1")])
+RestAfterSeconds = 0.0
+AllowEarlyCall = false

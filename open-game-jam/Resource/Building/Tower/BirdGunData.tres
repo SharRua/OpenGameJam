@@ -1,15 +1,19 @@
-[gd_resource type="Resource" script_class="BirdGunData" format=3]
+[gd_resource type="Resource" script_class="BirdGunData" format=3 uid="uid://yg0r4pccsnbo"]
 
-[ext_resource type="Script" path="res://Scripts/Data/BirdGunData.cs" id="1_data"]
+[ext_resource type="Script" uid="uid://c3gdph0dohua7" path="res://Scripts/Data/BuildingSkillData.cs" id="1_ct1sk"]
+[ext_resource type="Script" uid="uid://craxowihsqa2v" path="res://Scripts/Data/BirdGunData.cs" id="1_data"]
 
 [resource]
 script = ExtResource("1_data")
+ArmorPenetration = 0.8
+MilitaryPay = 120
+Damage = 240.0
+AttackInterval = 3.0
+AttackRangeRadius = 1536.0
+AttackAreaRadius = 96.0
+AttackRangeDesignUnits = 24.0
+SplashRadiusDesignUnits = 1.5
+AutoTargetInRange = true
+DamageType = 1
 DisplayName = "鸟铳手"
-MaxHealth = 80
-SilverCost = 100
-MilitaryPay = 40
-Damage = 65.0
-AttackInterval = 1.8
-AttackRangeRadius = 700.0
-AttackAreaRadius = 45.0
-ArmorPenetration = 0.6
+MaxHealth = 260

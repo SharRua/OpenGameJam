@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="BattleWaveConfig" format=3]
+[ext_resource type="Script" path="res://Scripts/Data/BattleWaveConfig.cs" id="wave_script"]
+[ext_resource type="Script" path="res://Scripts/Data/WaveEnemyGroupConfig.cs" id="group_script"]
+[ext_resource type="Resource" path="res://Resource/Levels/V56/EnemyTypes/EnemyArcher.tres" id="enemy_Archer"]
+[ext_resource type="Resource" path="res://Resource/Levels/V56/EnemyTypes/Ram.tres" id="enemy_Ram"]
+[ext_resource type="Resource" path="res://Resource/Levels/V56/EnemyTypes/Ronin.tres" id="enemy_Ronin"]
+[ext_resource type="Resource" path="res://Resource/Levels/V56/Routes/SouthGateLevel03.tres" id="route_SouthGate"]
+[ext_resource type="Resource" path="res://Resource/Levels/V56/Routes/EastRiver.tres" id="route_EastRiver"]
+
+[sub_resource type="Resource" id="group_1"]
+script = ExtResource("group_script")
+EnemyType = ExtResource("enemy_Archer")
+Route = ExtResource("route_SouthGate")
+Count = 2
+SpawnIntervalSeconds = 1.0
+
+[sub_resource type="Resource" id="group_2"]
+script = ExtResource("group_script")
+EnemyType = ExtResource("enemy_Ram")
+Route = ExtResource("route_SouthGate")
+Count = 1
+SpawnIntervalSeconds = 1.0
+
+[sub_resource type="Resource" id="group_3"]
+script = ExtResource("group_script")
+EnemyType = ExtResource("enemy_Ronin")
+Route = ExtResource("route_EastRiver")
+Count = 1
+SpawnIntervalSeconds = 1.0
+
+[resource]
+script = ExtResource("wave_script")
+DisplayName = "第 2 波"
+MainDirection = 2
+Groups = Array[ExtResource("group_script")]([SubResource("group_1"), SubResource("group_2"), SubResource("group_3")])
+RestAfterSeconds = 0.0
+AllowEarlyCall = false
+ArmyPayOnClear = 0

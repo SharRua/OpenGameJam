@@ -8,7 +8,6 @@ public partial class Building : Node2D
     [Export] public BuildingData Data { get; set; }
 
     public int MaxHealth => Data?.MaxHealth ?? 0;
-    public int BuildCost => Data?.BuildCost ?? 0;
     public int Health { get; private set; }
     public int Level { get; private set; }
 

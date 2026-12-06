@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+[ext_resource type="Script" path="res://Scripts/Data/EnemyData.cs" id="script"]
+[resource]
+script = ExtResource("script")
+EnemyName = "铁甲武士"
+MaxHealth = 1500
+MoveSpeed = 3.0
+AttackDamage = 80.0
+AttackInterval = 1.5
+AttackRange = 1.2
+Armor = 6
+GateDamage = 100
+GateAttackInterval = 2
+IsIronArmored = true

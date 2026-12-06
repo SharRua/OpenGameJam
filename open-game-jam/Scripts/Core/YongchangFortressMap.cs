@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using Godot;
 
+public enum TowerPlacementLane { None, Main, East, West, Heart, Ground }
+
 /// <summary>Soldier deployment and navigation on the fortress map.</summary>
 public partial class YongchangFortressMap : Node2D
 {
@@ -9,6 +11,10 @@ public partial class YongchangFortressMap : Node2D
     public int MilitaryWallDistanceCells { get; set; } = 2;
     private const float Tile = 256f;
     private const float Step = 64f;
+    private static readonly Vector2[] HeartTowerPositions =
+    {
+        new(-512f, 256f), new(512f, 256f)
+    };
     private static readonly Vector2I FirstCell = new(-5, -8);
     private static readonly Vector2I[] Neighbors =
     {
@@ -17,12 +23,14 @@ public partial class YongchangFortressMap : Node2D
     };
     private readonly HashSet<Vector2I> _occupiedSoldierCells = new();
     private readonly HashSet<Vector2I> _wallCells = new();
+    private readonly HashSet<Vector2I> _openedGateCells = new();
     private readonly Dictionary<MilitaryUnit, Vector2I> _soldierCells = new();
     private Rect2I _navigationGridRect;
     private CollisionShape2D _headquartersObstacle;
     private BuildGrid _buildGrid;
     private bool _showDeploymentSlots;
     private DeploymentKind _previewKind;
+    private bool _previewAllowGroundTower;
 
     public override void _Ready()
     {
@@ -42,7 +50,18 @@ public partial class YongchangFortressMap : Node2D
         _headquartersObstacle = GetNodeOrNull<CollisionShape2D>(
             "../Buildings/Headquarters/LiveObstacle/CollisionShape2D");
         _buildGrid = GetNodeOrNull<BuildGrid>("../BuildGrid");
+        if (GameManager.Instance != null)
+            GameManager.Instance.StateChanged += OnGameStateChanged;
     }
+
+    public override void _ExitTree()
+    {
+        if (GameManager.Instance != null)
+            GameManager.Instance.StateChanged -= OnGameStateChanged;
+    }
+
+    private void OnGameStateChanged(GameState previousState, GameState currentState) =>
+        QueueRedraw();
 
     public Vector2I WorldToCell(Vector2 worldPosition) =>
         MapTiles.LocalToMap(MapTiles.ToLocal(worldPosition));
@@ -56,14 +75,50 @@ public partial class YongchangFortressMap : Node2D
     private Vector2 AtlasToWorld(Vector2 atlasPosition) =>
         MapTiles.ToGlobal(MapTiles.MapToLocal(FirstCell) - Vector2.One * Tile / 2f + atlasPosition);
 
-    public bool CanDeployTower(Vector2 worldPosition)
+    public bool CanDeployTower(Vector2 worldPosition, bool allowGround = false)
     {
         if (MapTiles == null)
             return false;
+        BattleLevelConfig config = GetNodeOrNull<BattleLevelDefinition>("../BattleLevel")?.Config;
+        if (config?.ChapterNumber == 5)
+            return GetTowerPlacementLane(worldPosition) switch
+            {
+                TowerPlacementLane.Main => config.MainWallHighSlots > 0,
+                TowerPlacementLane.East => config.EastWaterHighSlots > 0,
+                TowerPlacementLane.Heart => config.HeartTowerSlots > 0,
+                TowerPlacementLane.Ground => allowGround &&
+                    IsSoldierPositionAvailable(worldPosition),
+                _ => false
+            };
         Vector2I cell = WorldToCell(worldPosition);
         TileData tile = MapTiles.GetCellTileData(cell);
         return _wallCells.Contains(cell) && tile != null &&
                tile.GetCustomData("CanDeploySoldier").AsBool();
+    }
+
+    public TowerPlacementLane GetTowerPlacementLane(Vector2 worldPosition)
+    {
+        if (MapTiles == null)
+            return TowerPlacementLane.None;
+        Vector2I cell = WorldToCell(worldPosition);
+        foreach (Vector2 heart in HeartTowerPositions)
+            if (cell == WorldToCell(heart))
+                return TowerPlacementLane.Heart;
+        TileData tile = MapTiles.GetCellTileData(cell);
+        if (_wallCells.Contains(cell) && tile != null &&
+            tile.GetCustomData("CanDeploySoldier").AsBool())
+        {
+            if (worldPosition.Y >= 750f && Mathf.Abs(worldPosition.X) < 1500f)
+                return TowerPlacementLane.Main;
+            if (worldPosition.X >= 1500f && Mathf.Abs(worldPosition.Y) < 800f)
+                return TowerPlacementLane.East;
+            if (worldPosition.X <= -1500f && Mathf.Abs(worldPosition.Y) < 800f)
+                return TowerPlacementLane.West;
+            return TowerPlacementLane.None;
+        }
+        if (CanDeploySoldier(worldPosition))
+            return TowerPlacementLane.Ground;
+        return TowerPlacementLane.None;
     }
 
     public bool CanDeploySoldier(Vector2 worldPosition)
@@ -98,20 +153,27 @@ public partial class YongchangFortressMap : Node2D
     }
 
     public bool IsSoldierCellAvailable(Vector2I cell) =>
-        CanDeploySoldier(cell) && !_occupiedSoldierCells.Contains(cell);
+        CanDeploySoldier(cell) && !_occupiedSoldierCells.Contains(cell) &&
+        (_buildGrid == null || !_buildGrid.IsOccupied(
+            _buildGrid.WorldToCell(CellToWorldCenter(cell))));
 
     public bool IsSoldierPositionAvailable(Vector2 worldPosition) =>
-        CanDeploySoldier(worldPosition) &&
-        !_occupiedSoldierCells.Contains(WorldToCell(worldPosition));
+        IsSoldierCellAvailable(WorldToCell(worldPosition));
 
-    public bool IsTowerPositionAvailable(Vector2 worldPosition) =>
-        _buildGrid != null && CanDeployTower(worldPosition) &&
-        _buildGrid.CanPlace(_buildGrid.WorldToCell(worldPosition), Vector2I.One);
+    public bool IsTowerPositionAvailable(Vector2 worldPosition, Tower moving = null,
+        bool allowGround = false) =>
+        _buildGrid != null && CanDeployTower(worldPosition, allowGround) &&
+        _buildGrid.CanPlace(_buildGrid.WorldToCell(worldPosition), Vector2I.One) &&
+        GetNodeOrNull<BuildManager>("../BuildManager")?.CanUseTowerSlot(worldPosition, moving) == true;
 
     /// <summary>Soldiers can use gate openings and bridges, but cannot cross walls or other obstacles.</summary>
     public bool IsWorldWalkable(Vector2 worldPosition)
     {
-        if (MapTiles == null || MapTiles.GetCellSourceId(WorldToCell(worldPosition)) != 0 ||
+        if (MapTiles == null)
+            return false;
+        Vector2I cell = WorldToCell(worldPosition);
+        if (MapTiles.GetCellSourceId(cell) != 0 ||
+            !_openedGateCells.Contains(cell) &&
             FortressObstacles.BlocksAt(MapTiles, worldPosition, includeWalls: true))
             return false;
         if (_headquartersObstacle?.Shape is RectangleShape2D rectangle)
@@ -124,22 +186,46 @@ public partial class YongchangFortressMap : Node2D
         return true;
     }
 
-    public void SetDeploymentPreview(bool visible, DeploymentKind kind = DeploymentKind.Military)
+    public void SetGateOpen(Vector2 worldPosition, bool open)
+    {
+        if (MapTiles == null)
+            return;
+        Vector2I cell = WorldToCell(worldPosition);
+        if (open)
+            _openedGateCells.Add(cell);
+        else
+            _openedGateCells.Remove(cell);
+        GetNodeOrNull<FortressObstacles>("MapTiles/LiveObstacles")?.SetGateCellOpen(cell, open);
+    }
+
+    public void SetDeploymentPreview(bool visible,
+        DeploymentKind kind = DeploymentKind.Military, bool allowGroundTower = false)
     {
         _showDeploymentSlots = visible;
         _previewKind = kind;
+        _previewAllowGroundTower = allowGroundTower;
         QueueRedraw();
     }
 
     public override void _Draw()
     {
+        if (GameManager.Instance?.CurrentState == GameState.FightLayer &&
+            GetNodeOrNull<BattleLevelDefinition>("../BattleLevel")?.Config?.ChapterNumber == 5)
+            foreach (Vector2 worldPosition in HeartTowerPositions)
+            {
+                Vector2 center = ToLocal(worldPosition);
+                DrawCircle(center, 78f, new Color(0.64f, 0.50f, 0.27f, 0.26f));
+                DrawArc(center, 78f, 0f, Mathf.Tau, 48,
+                    new Color(0.95f, 0.80f, 0.47f, 0.8f), 5f, true);
+            }
         if (!_showDeploymentSlots || MapTiles?.TileSet == null)
             return;
         foreach (Vector2I cell in MapTiles.GetUsedCells())
         {
             Vector2 worldCenter = CellToWorldCenter(cell);
             if (_previewKind == DeploymentKind.Tower
-                ? !IsTowerPositionAvailable(worldCenter)
+                ? !IsTowerPositionAvailable(worldCenter,
+                    allowGround: _previewAllowGroundTower)
                 : !IsSoldierCellAvailable(cell))
                 continue;
             Vector2 center = ToLocal(worldCenter);
@@ -151,6 +237,8 @@ public partial class YongchangFortressMap : Node2D
 
     public MilitaryUnit TryDeploySoldier(PackedScene soldierScene, Vector2 worldPosition)
     {
+        if (GetNodeOrNull<SouthGateAssault>("../SouthGateAssault")?.IsDeploymentOpen != true)
+            return null;
         if (soldierScene == null || MapTiles == null)
             return null;
         Vector2I cell = WorldToCell(worldPosition);
@@ -186,6 +274,34 @@ public partial class YongchangFortressMap : Node2D
         };
         QueueRedraw();
         return soldier;
+    }
+
+    public void ClearDeployedSoldiers()
+    {
+        Node soldiersRoot = GetNodeOrNull("Soldiers");
+        if (soldiersRoot == null)
+            return;
+        foreach (Node child in soldiersRoot.GetChildren())
+            if (child is MilitaryUnit)
+                child.Free();
+    }
+
+    public bool TryRelocateSoldier(MilitaryUnit soldier, Vector2 worldPosition)
+    {
+        if (GetNodeOrNull<SouthGateAssault>("../SouthGateAssault")?.IsDeploymentOpen != true ||
+            !GodotObject.IsInstanceValid(soldier) ||
+            !_soldierCells.TryGetValue(soldier, out Vector2I oldCell) ||
+            !IsSoldierPositionAvailable(worldPosition))
+            return false;
+        Vector2I newCell = WorldToCell(worldPosition);
+        if (newCell == oldCell)
+            return false;
+        _occupiedSoldierCells.Remove(oldCell);
+        _occupiedSoldierCells.Add(newCell);
+        _soldierCells[soldier] = newCell;
+        soldier.TeleportForDeployment(CellToWorldCenter(newCell));
+        QueueRedraw();
+        return true;
     }
 
     /// <summary>Finds a route through bridges and reserves the destination cell.</summary>

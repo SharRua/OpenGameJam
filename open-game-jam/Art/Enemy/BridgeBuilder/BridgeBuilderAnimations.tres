@@ -1,0 +1,124 @@
+[gd_resource type="SpriteFrames" format=3]
+[ext_resource type="Texture2D" path="res://Art/Enemy/BridgeBuilder/BridgeBuilder_Sheet.png" id="sheet"]
+
+[sub_resource type="AtlasTexture" id="Idle_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 256, 512)
+
+[sub_resource type="AtlasTexture" id="Idle_1"]
+atlas = ExtResource("sheet")
+region = Rect2(256, 0, 256, 512)
+
+[sub_resource type="AtlasTexture" id="Idle_2"]
+atlas = ExtResource("sheet")
+region = Rect2(512, 0, 256, 512)
+
+[sub_resource type="AtlasTexture" id="Idle_3"]
+atlas = ExtResource("sheet")
+region = Rect2(768, 0, 256, 512)
+
+[sub_resource type="AtlasTexture" id="Move_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 512, 256, 512)
+
+[sub_resource type="AtlasTexture" id="Move_1"]
+atlas = ExtResource("sheet")
+region = Rect2(256, 512, 256, 512)
+
+[sub_resource type="AtlasTexture" id="Move_2"]
+atlas = ExtResource("sheet")
+region = Rect2(512, 512, 256, 512)
+
+[sub_resource type="AtlasTexture" id="Move_3"]
+atlas = ExtResource("sheet")
+region = Rect2(768, 512, 256, 512)
+
+[sub_resource type="AtlasTexture" id="Attack_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 1024, 256, 512)
+
+[sub_resource type="AtlasTexture" id="Attack_1"]
+atlas = ExtResource("sheet")
+region = Rect2(256, 1024, 256, 512)
+
+[sub_resource type="AtlasTexture" id="Attack_2"]
+atlas = ExtResource("sheet")
+region = Rect2(512, 1024, 256, 512)
+
+[sub_resource type="AtlasTexture" id="Attack_3"]
+atlas = ExtResource("sheet")
+region = Rect2(768, 1024, 256, 512)
+
+[resource]
+animations = [
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("Idle_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("Idle_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("Idle_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("Idle_3")
+}
+],
+"loop": 1,
+"name": &"Idle",
+"speed": 4.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("Move_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("Move_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("Move_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("Move_3")
+}
+],
+"loop": 1,
+"name": &"Move",
+"speed": 8.0
+},
+{
+"frames": [
+{
+"duration": 1.0,
+"texture": SubResource("Attack_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("Attack_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("Attack_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("Attack_3")
+}
+],
+"loop": 0,
+"name": &"Attack",
+"speed": 7.0
+}
+]
+

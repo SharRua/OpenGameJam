@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AttackRouteConfig" format=3]
+[ext_resource type="Script" path="res://Scripts/Data/AttackRouteConfig.cs" id="script"]
+[resource]
+script = ExtResource("script")
+RouteId = "EastBridge"
+DisplayName = "东桥"
+Direction = 1
+Kind = 3
+HasAuthoredPath = true
+MovementSpeedMultiplier = 1.0
+SpawnWorldPosition = Vector2(2680, 0)
+WorldWaypoints = Array[Vector2]([Vector2(2680, 0), Vector2(1792, 0), Vector2(1600, 0), Vector2(250, 0)])

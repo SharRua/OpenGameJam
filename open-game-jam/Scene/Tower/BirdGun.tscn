@@ -1,4 +1,5 @@
 [gd_scene format=3]
+[ext_resource type="PackedScene" path="res://Scene/UI/UnitHealthBar.tscn" id="health_bar"]
 
 [ext_resource type="Script" path="res://Scripts/Core/Tower.cs" id="1_tower"]
 [ext_resource type="Resource" path="res://Resource/Building/Tower/BirdGunData.tres" id="2_data"]
@@ -26,3 +27,5 @@ scale = Vector2(0.35, 0.35)
 sprite_frames = ExtResource("3_frames")
 animation = &"Idle"
 autoplay = "Idle"
+
+[node name="UnitHealthBar" parent="." instance=ExtResource("health_bar")]

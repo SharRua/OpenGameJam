@@ -4,10 +4,12 @@
 
 [resource]
 script = ExtResource("1_military")
-AttackInterval = 0.85
-AttackDamage = 18.0
-AttackRange = 145.0
+AttackDamage = 55.0
+AttackRange = 76.8
+AttackRangeDesignUnits = 1.2
+SplashRadiusDesignUnits = 1.5
+Armor = 2
 MoveSpeed = 180.0
 MoveRange = 500.0
-MaxHealth = 120
-MilitaryPay = 20
+MaxHealth = 1000
+MilitaryPay = 70

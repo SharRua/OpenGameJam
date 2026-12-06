@@ -1,0 +1,18 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://Scene/UI/UnitHealthBar.tscn" id="health_bar"]
+[ext_resource type="Script" path="res://Scripts/Core/Enemy.cs" id="enemy_script"]
+[ext_resource type="Resource" path="res://Resource/Levels/V56/Enemies/EnemyArcherStats.tres" id="stats"]
+[ext_resource type="SpriteFrames" path="res://Art/Enemy/Archer/ArcherAnimations.tres" id="frames"]
+
+[node name="EnemyArcher" type="Node2D"]
+script = ExtResource("enemy_script")
+Data = ExtResource("stats")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(0.32, 0.32)
+sprite_frames = ExtResource("frames")
+animation = &"Idle"
+autoplay = "Idle"
+
+[node name="UnitHealthBar" parent="." instance=ExtResource("health_bar")]

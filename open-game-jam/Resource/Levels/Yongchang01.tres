@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BattleLevelConfig" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Data/BattleLevelConfig.cs" id="1_level"]
+[ext_resource type="Resource" path="res://Resource/Levels/Routes/NorthGate.tres" id="route_NorthGate"]
+[ext_resource type="Resource" path="res://Resource/Levels/Routes/EastGate.tres" id="route_EastGate"]
+[ext_resource type="Resource" path="res://Resource/Levels/Routes/SouthGate.tres" id="route_SouthGate"]
+[ext_resource type="Resource" path="res://Resource/Levels/Routes/WestGate.tres" id="route_WestGate"]
+[ext_resource type="Resource" path="res://Resource/Levels/Routes/WestWatergate.tres" id="route_WestWatergate"]
+[ext_resource type="Resource" path="res://Resource/Levels/Routes/EastWatergate.tres" id="route_EastWatergate"]
+[ext_resource type="Resource" path="res://Resource/Levels/Waves/Wave01.tres" id="wave_01"]
+[ext_resource type="Resource" path="res://Resource/Levels/Waves/Wave02.tres" id="wave_02"]
+[ext_resource type="Resource" path="res://Resource/Levels/Waves/Wave03.tres" id="wave_03"]
+[ext_resource type="Resource" path="res://Resource/Levels/Waves/Wave04.tres" id="wave_04"]
+[ext_resource type="Resource" path="res://Resource/Levels/Waves/Wave05.tres" id="wave_05"]
+[ext_resource type="Resource" path="res://Resource/Levels/Waves/Wave06.tres" id="wave_06"]
+
+[resource]
+script = ExtResource("1_level")
+LevelId = "yongchang_01"
+DisplayName = "永昌堡守卫战"
+ChapterNumber = 1
+MaxConcurrentRoutes = 4
+Routes = Array[Resource]([ExtResource("route_NorthGate"), ExtResource("route_EastGate"), ExtResource("route_SouthGate"), ExtResource("route_WestGate"), ExtResource("route_WestWatergate"), ExtResource("route_EastWatergate")])
+Waves = Array[Resource]([ExtResource("wave_01"), ExtResource("wave_02"), ExtResource("wave_03"), ExtResource("wave_04"), ExtResource("wave_05"), ExtResource("wave_06")])

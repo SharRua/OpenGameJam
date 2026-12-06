@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="CarriedMilitary" format=3]
+[gd_resource type="Resource" script_class="CarriedMilitary" format=3 uid="uid://b62to435jxni8"]
 
-[ext_resource type="Script" path="res://Scripts/Data/CarriedMilitary.cs" id="1_entry"]
+[ext_resource type="Script" uid="uid://ccwqjhqoi6uad" path="res://Scripts/Data/CarriedMilitary.cs" id="1_entry"]
 [ext_resource type="Texture2D" path="res://Resource/Military/TigerCannonIcon.tres" id="2_icon"]
 [ext_resource type="PackedScene" path="res://Scene/Tower/TigerCannon.tscn" id="3_unit"]
 
@@ -10,4 +10,4 @@ DisplayName = "虎蹲炮手"
 Icon = ExtResource("2_icon")
 UnitScene = ExtResource("3_unit")
 Kind = 1
-Quantity = 2
+AllowGroundTower = true

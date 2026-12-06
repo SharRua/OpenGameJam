@@ -28,7 +28,8 @@ public partial class MainCamera : Camera2D
     public override void _Ready()
     {
         _pcam = GetNode<Node2D>("../PhantomCamera2D").AsPhantomCamera2D();
-        _targetZoom = _pcam.Zoom.X;
+        // Use the scene's Camera2D zoom; PhantomCamera may still be initializing here.
+        _targetZoom = Zoom.X;
         _boundsShape = GetNodeOrNull<CollisionShape2D>(BoundsShapePath);
         if (_boundsShape?.Shape is not RectangleShape2D)
             GD.PushWarning("MainCamera needs a RectangleShape2D at BoundsShapePath.");

@@ -1,16 +1,19 @@
-[gd_resource type="Resource" script_class="TigerCannonData" format=3]
+[gd_resource type="Resource" script_class="TigerCannonData" format=3 uid="uid://cqc0xnqdil6po"]
 
-[ext_resource type="Script" path="res://Scripts/Data/TigerCannonData.cs" id="1_data"]
+[ext_resource type="Script" uid="uid://dvx20kximngtl" path="res://Scripts/Data/TigerCannonData.cs" id="1_data"]
+[ext_resource type="Script" uid="uid://c3gdph0dohua7" path="res://Scripts/Data/BuildingSkillData.cs" id="1_krfd0"]
 
 [resource]
 script = ExtResource("1_data")
+BridgeShipDamageMultiplier = 1.0
+MilitaryPay = 160
+Damage = 200.0
+AttackInterval = 5.0
+AttackRangeRadius = 1024.0
+AttackAreaRadius = 128.0
+AttackRangeDesignUnits = 16.0
+SplashRadiusDesignUnits = 2.0
+AutoTargetInRange = true
+DamageType = 2
 DisplayName = "虎蹲炮手"
-MaxHealth = 110
-SilverCost = 140
-MilitaryPay = 50
-Damage = 120.0
-AttackInterval = 3.8
-AttackRangeRadius = 520.0
-AttackAreaRadius = 130.0
-BridgeShipDamageMultiplier = 3.0
-ShotsPerBattle = 3
+MaxHealth = 320

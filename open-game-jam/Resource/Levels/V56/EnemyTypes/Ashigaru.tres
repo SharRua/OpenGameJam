@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyTypeConfig" format=3 uid="uid://j4cqmdih3sv"]
+
+[ext_resource type="PackedScene" path="res://Scene/Enemy/Ashigaru.tscn" id="scene"]
+[ext_resource type="Script" uid="uid://ekmlj2ethglv" path="res://Scripts/Data/EnemyTypeConfig.cs" id="script"]
+[ext_resource type="Resource" path="res://Resource/Levels/V56/Enemies/AshigaruStats.tres" id="stats"]
+
+[resource]
+script = ExtResource("script")
+EnemyId = "ashigaru"
+TableKey = "ashigaru"
+DisplayName = "足轻"
+EnemyScene = ExtResource("scene")
+Stats = ExtResource("stats")

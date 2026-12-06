@@ -12,9 +12,19 @@
 [ext_resource type="Resource" path="res://Resource/Building/HeadquartersData.tres" id="10_0sxm5"]
 [ext_resource type="PackedScene" uid="uid://bhenj15wk37id" path="res://Scene/YongchangFortressMap.tscn" id="10_7y4ci"]
 [ext_resource type="Texture2D" uid="uid://dwp1tyfnhw08p" path="res://Art/Buildings/AncestralHall_256.png" id="11_hspdg"]
+[ext_resource type="Resource" path="res://Resource/Levels/V56/Level01.tres" id="11_p4j74"]
 [ext_resource type="PackedScene" path="res://Scene/UI/DialogueUI.tscn" id="12_dialogue"]
 [ext_resource type="Script" uid="uid://dgv36y2xgh0a1" path="res://Scripts/Camera/CameraMoveFollow.cs" id="13_fight_target"]
 [ext_resource type="PackedScene" path="res://Scene/UI/BattleDeploymentHud.tscn" id="14_battle_hud"]
+[ext_resource type="Script" uid="uid://dw8ny4664pqgm" path="res://Scripts/Core/BattleLevelDefinition.cs" id="15_battle_level"]
+[ext_resource type="Script" uid="uid://d1am18d83w70l" path="res://Scripts/Core/BattleDrum.cs" id="17_battle_drum"]
+[ext_resource type="PackedScene" path="res://Scene/UI/BattleCommandHud.tscn" id="18_command_hud"]
+[ext_resource type="Script" uid="uid://cwmqxmr4ymau7" path="res://Scripts/Camera/MobileTouchInput.cs" id="20_jbas8"]
+[ext_resource type="Script" uid="uid://14s2xplr0xu0" path="res://Scripts/UI/MobileJoystick.cs" id="21_p4j74"]
+[ext_resource type="Script" uid="uid://wuvbpjlnc4qy" path="res://Scripts/Core/FortressGate.cs" id="22_south_gate"]
+[ext_resource type="Script" uid="uid://brbuoifbjicek" path="res://Scripts/Core/SouthGateAssault.cs" id="23_south_assault"]
+[ext_resource type="PackedScene" path="res://Scene/UI/BattleResultHud.tscn" id="24_battle_result"]
+[ext_resource type="PackedScene" path="res://Scene/UI/InGameMenu.tscn" id="25_in_game_menu"]
 
 [sub_resource type="Resource" id="Resource_ow1sv"]
 script = ExtResource("2_3amdw")
@@ -27,6 +37,30 @@ radius = 21.61
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_headquarters"]
 size = Vector2(180, 150)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p4j74"]
+bg_color = Color(0.08, 0.17, 0.17, 0.45)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.78, 0.81, 0.71, 0.7)
+corner_radius_top_left = 120
+corner_radius_top_right = 120
+corner_radius_bottom_right = 120
+corner_radius_bottom_left = 120
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hiice"]
+bg_color = Color(0.77, 0.81, 0.71, 0.78)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.18, 0.29, 0.27, 0.8)
+corner_radius_top_left = 60
+corner_radius_top_right = 60
+corner_radius_bottom_right = 60
+corner_radius_bottom_left = 60
 
 [node name="Main" type="Node2D" unique_id=2067297367]
 
@@ -43,6 +77,7 @@ follow_mode = 2
 follow_target = NodePath("../Player")
 zoom = Vector2(0.75, 0.75)
 tween_resource = SubResource("Resource_ow1sv")
+draw_limits = true
 limit_target = NodePath("../CameraBounds/CollisionShape2D")
 metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
 
@@ -55,6 +90,7 @@ limit_left = -1922
 limit_top = -2304
 limit_right = 1922
 limit_bottom = 2304
+editor_draw_limits = true
 script = ExtResource("1_f6udf")
 MinZoom = 0.1
 
@@ -104,6 +140,21 @@ Speed = 600.0
 [node name="BuildManager" type="Node" parent="." unique_id=6435246]
 script = ExtResource("7_ow1sv")
 
+[node name="BattleLevel" type="Node" parent="." unique_id=350285701]
+script = ExtResource("15_battle_level")
+Config = ExtResource("11_p4j74")
+
+[node name="SouthGate" type="Node2D" parent="." unique_id=1947967751]
+position = Vector2(0, 1024)
+script = ExtResource("22_south_gate")
+
+[node name="WaterCrossings" type="Node2D" parent="." unique_id=1165451107]
+
+[node name="Enemies" type="Node2D" parent="." unique_id=717498695]
+
+[node name="SouthGateAssault" type="Node" parent="." unique_id=1261569874]
+script = ExtResource("23_south_assault")
+
 [node name="Buildings" type="Node2D" parent="." unique_id=450391628]
 
 [node name="Headquarters" type="Node2D" parent="Buildings" unique_id=994899824]
@@ -129,3 +180,44 @@ shape = SubResource("RectangleShape2D_headquarters")
 [node name="DialogueUI" parent="." unique_id=1885950285 instance=ExtResource("12_dialogue")]
 
 [node name="BattleDeploymentHud" parent="." unique_id=313340442 instance=ExtResource("14_battle_hud")]
+
+[node name="BattleResultHud" parent="." unique_id=1317003240 instance=ExtResource("24_battle_result")]
+
+[node name="InGameMenu" parent="." unique_id=2005868114 instance=ExtResource("25_in_game_menu")]
+
+[node name="BattleDrum" type="Node2D" parent="." unique_id=673050876]
+script = ExtResource("17_battle_drum")
+
+[node name="BattleCommandHud" parent="." unique_id=450846908 instance=ExtResource("18_command_hud")]
+
+[node name="MobileTouchInput" type="Node" parent="." unique_id=372617140]
+script = ExtResource("20_jbas8")
+
+[node name="MobileJoystick" type="CanvasLayer" parent="." unique_id=560717748]
+layer = 92
+script = ExtResource("21_p4j74")
+
+[node name="Root" type="Control" parent="MobileJoystick" unique_id=400496231]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Base" type="Panel" parent="MobileJoystick/Root" unique_id=654647871]
+layout_mode = 0
+anchor_left = 0.025
+anchor_top = 0.7
+anchor_right = 0.16
+anchor_bottom = 0.94
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_p4j74")
+
+[node name="Knob" type="Panel" parent="MobileJoystick/Root/Base" unique_id=45227590]
+layout_mode = 0
+offset_right = 72.0
+offset_bottom = 72.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hiice")

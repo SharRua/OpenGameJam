@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="BattleWaveConfig" format=3 uid="uid://bvt4dhtxd5irx"]
+
+[ext_resource type="Script" uid="uid://dem1hlja50dhn" path="res://Scripts/Data/BattleWaveConfig.cs" id="1_wave"]
+[ext_resource type="Script" uid="uid://bse8edqxe7ny3" path="res://Scripts/Data/WaveEnemyGroupConfig.cs" id="2_group"]
+[ext_resource type="Resource" path="res://Resource/Levels/Routes/NorthGate.tres" id="route_NorthGate"]
+[ext_resource type="Resource" path="res://Resource/Levels/Routes/WestGate.tres" id="route_WestGate"]
+[ext_resource type="Resource" path="res://Resource/Levels/EnemyTypes/JapanesePirate.tres" id="type_JapanesePirate"]
+
+[sub_resource type="Resource" id="Group_1"]
+script = ExtResource("2_group")
+EnemyType = ExtResource("type_JapanesePirate")
+Route = ExtResource("route_NorthGate")
+Count = 6
+SpawnIntervalSeconds = 1.2
+
+[sub_resource type="Resource" id="Group_2"]
+script = ExtResource("2_group")
+EnemyType = ExtResource("type_JapanesePirate")
+Route = ExtResource("route_WestGate")
+Count = 4
+StartDelaySeconds = 3.0
+SpawnIntervalSeconds = 1.5
+IsFeint = true
+
+[resource]
+script = ExtResource("1_wave")
+DisplayName = "第 1 波 · 北门试探"
+Groups = Array[ExtResource("2_group")]([SubResource("Group_1"), SubResource("Group_2")])

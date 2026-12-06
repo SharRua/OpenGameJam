@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AttackRouteConfig" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Data/AttackRouteConfig.cs" id="1_route"]
+
+[resource]
+script = ExtResource("1_route")
+RouteId = "EastWatergate"
+DisplayName = "东水门"
+Direction = 1
+Kind = 1

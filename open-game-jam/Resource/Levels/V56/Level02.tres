@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="BattleLevelConfig" format=3]
+[ext_resource type="Script" path="res://Scripts/Data/BattleLevelConfig.cs" id="level_script"]
+[ext_resource type="Resource" path="res://Resource/Levels/V56/Routes/SouthGateLevel02To04.tres" id="route_SouthGate"]
+[ext_resource type="Resource" path="res://Resource/Levels/V56/Waves/Level02Wave01.tres" id="wave_1"]
+[ext_resource type="Resource" path="res://Resource/Levels/V56/Waves/Level02Wave02.tres" id="wave_2"]
+
+[resource]
+script = ExtResource("level_script")
+LevelId = "yongchang_v56_02"
+DisplayName = "永昌堡第2关"
+RulesVersion = 56
+ChapterNumber = 2
+MaxConcurrentRoutes = 1
+StartingArmyPay = 200
+GateMaxHealth = 1200
+MainWallHighSlots = 3
+EastWaterHighSlots = 0
+WestWaterHighSlots = 0
+GroundSlots = 4
+HeartTowerSlots = 0
+BreachCorridorSeconds = 6.0
+Routes = Array[Resource]([ExtResource("route_SouthGate")])
+Waves = Array[Resource]([ExtResource("wave_1"), ExtResource("wave_2")])

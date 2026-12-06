@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="BattleWaveConfig" format=3]
+[ext_resource type="Script" path="res://Scripts/Data/BattleWaveConfig.cs" id="wave_script"]
+[ext_resource type="Script" path="res://Scripts/Data/WaveEnemyGroupConfig.cs" id="group_script"]
+[ext_resource type="Resource" path="res://Resource/Levels/V56/EnemyTypes/Level05Ram.tres" id="enemy_Ram"]
+[ext_resource type="Resource" path="res://Resource/Levels/V56/EnemyTypes/IronWarrior.tres" id="enemy_IronWarrior"]
+[ext_resource type="Resource" path="res://Resource/Levels/V56/EnemyTypes/EnemyArcher.tres" id="enemy_Archer"]
+[ext_resource type="Resource" path="res://Resource/Levels/V56/EnemyTypes/Ashigaru.tres" id="enemy_Ashigaru"]
+[ext_resource type="Resource" path="res://Resource/Levels/V56/Routes/SouthGate.tres" id="route_SouthGate"]
+[ext_resource type="Resource" path="res://Resource/Levels/V56/Routes/EastBridge.tres" id="route_EastBridge"]
+
+[sub_resource type="Resource" id="group_1"]
+script = ExtResource("group_script")
+EnemyType = ExtResource("enemy_Ram")
+Route = ExtResource("route_SouthGate")
+Count = 2
+SpawnIntervalSeconds = 1.0
+
+[sub_resource type="Resource" id="group_2"]
+script = ExtResource("group_script")
+EnemyType = ExtResource("enemy_IronWarrior")
+Route = ExtResource("route_SouthGate")
+Count = 1
+SpawnIntervalSeconds = 1.0
+
+[sub_resource type="Resource" id="group_3"]
+script = ExtResource("group_script")
+EnemyType = ExtResource("enemy_Archer")
+Route = ExtResource("route_SouthGate")
+Count = 4
+StartDelaySeconds = 8.0
+SpawnIntervalSeconds = 1.0
+
+[sub_resource type="Resource" id="group_4"]
+script = ExtResource("group_script")
+EnemyType = ExtResource("enemy_Ashigaru")
+Route = ExtResource("route_SouthGate")
+Count = 2
+StartDelaySeconds = 12.0
+SpawnIntervalSeconds = 1.0
+
+[sub_resource type="Resource" id="group_5"]
+script = ExtResource("group_script")
+EnemyType = ExtResource("enemy_Ashigaru")
+Route = ExtResource("route_EastBridge")
+Count = 8
+SpawnIntervalSeconds = 1.0
+
+[sub_resource type="Resource" id="group_6"]
+script = ExtResource("group_script")
+EnemyType = ExtResource("enemy_Archer")
+Route = ExtResource("route_EastBridge")
+Count = 4
+SpawnIntervalSeconds = 1.0
+
+[resource]
+script = ExtResource("wave_script")
+DisplayName = "第 4 波"
+MainDirection = 2
+Groups = Array[ExtResource("group_script")]([SubResource("group_1"), SubResource("group_2"), SubResource("group_3"), SubResource("group_4"), SubResource("group_5"), SubResource("group_6")])
+RestAfterSeconds = 0.0
+AllowEarlyCall = false
+ArmyPayOnClear = 0

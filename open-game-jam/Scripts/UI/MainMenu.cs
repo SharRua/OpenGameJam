@@ -10,6 +10,8 @@ public partial class MainMenu : Control
         GameManager.Instance?.ReturnToStart();
 
         Button start = GetNode<Button>("Frame/Margin/Content/Menu/Buttons/StartButton");
+        if (GameManager.Instance?.SelectedChapter > 1)
+            start.Text = $"继续游戏（第 {GameManager.Instance.SelectedChapter} 关）";
         Button quit = GetNode<Button>("Frame/Margin/Content/Menu/Buttons/QuitButton");
         start.Pressed += StartGame;
         quit.Pressed += () => GetTree().Quit();

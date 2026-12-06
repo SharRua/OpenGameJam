@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="BattleWaveConfig" format=3 uid="uid://bn5oupbex3x3k"]
+
+[ext_resource type="Script" uid="uid://dem1hlja50dhn" path="res://Scripts/Data/BattleWaveConfig.cs" id="1_wave"]
+[ext_resource type="Script" uid="uid://bse8edqxe7ny3" path="res://Scripts/Data/WaveEnemyGroupConfig.cs" id="2_group"]
+[ext_resource type="Resource" path="res://Resource/Levels/Routes/EastGate.tres" id="route_EastGate"]
+[ext_resource type="Resource" path="res://Resource/Levels/Routes/SouthGate.tres" id="route_SouthGate"]
+[ext_resource type="Resource" path="res://Resource/Levels/Routes/WestWatergate.tres" id="route_WestWatergate"]
+[ext_resource type="Resource" path="res://Resource/Levels/EnemyTypes/JapanesePirate.tres" id="type_JapanesePirate"]
+[ext_resource type="Resource" path="res://Resource/Levels/EnemyTypes/PirateBoat.tres" id="type_PirateBoat"]
+
+[sub_resource type="Resource" id="Group_1"]
+script = ExtResource("2_group")
+EnemyType = ExtResource("type_JapanesePirate")
+Route = ExtResource("route_SouthGate")
+Count = 10
+
+[sub_resource type="Resource" id="Group_2"]
+script = ExtResource("2_group")
+EnemyType = ExtResource("type_PirateBoat")
+Route = ExtResource("route_WestWatergate")
+Count = 2
+StartDelaySeconds = 4.0
+SpawnIntervalSeconds = 4.0
+IsFeint = true
+
+[sub_resource type="Resource" id="Group_3"]
+script = ExtResource("2_group")
+EnemyType = ExtResource("type_JapanesePirate")
+Route = ExtResource("route_EastGate")
+Count = 4
+StartDelaySeconds = 6.0
+SpawnIntervalSeconds = 1.3
+IsFeint = true
+
+[resource]
+script = ExtResource("1_wave")
+DisplayName = "第 3 波 · 水门突袭"
+MainDirection = 2
+Groups = Array[ExtResource("2_group")]([SubResource("Group_1"), SubResource("Group_2"), SubResource("Group_3")])

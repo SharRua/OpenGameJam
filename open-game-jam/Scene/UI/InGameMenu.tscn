@@ -1,0 +1,113 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/InGameMenu.cs" id="1_menu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_menu"]
+bg_color = Color(0.94, 0.9, 0.79, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.42, 0.31, 0.19, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[node name="InGameMenu" type="CanvasLayer"]
+layer = 110
+script = ExtResource("1_menu")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MenuButton" type="Button" parent="Root"]
+layout_mode = 1
+offset_left = 28.0
+offset_top = 24.0
+offset_right = 188.0
+offset_bottom = 88.0
+theme_override_font_sizes/font_size = 25
+text = "☰ 菜单"
+
+[node name="Overlay" type="Control" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Dim" type="ColorRect" parent="Root/Overlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.04, 0.08, 0.09, 0.78)
+
+[node name="Center" type="CenterContainer" parent="Root/Overlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Root/Overlay/Center"]
+custom_minimum_size = Vector2(500, 460)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_menu")
+
+[node name="Margin" type="MarginContainer" parent="Root/Overlay/Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 28
+
+[node name="Column" type="VBoxContainer" parent="Root/Overlay/Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Root/Overlay/Center/Panel/Margin/Column"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.19, 0.12, 1)
+theme_override_font_sizes/font_size = 38
+text = "游戏菜单"
+horizontal_alignment = 1
+
+[node name="Continue" type="Button" parent="Root/Overlay/Center/Panel/Margin/Column"]
+custom_minimum_size = Vector2(400, 62)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "继续游戏"
+
+[node name="Restart" type="Button" parent="Root/Overlay/Center/Panel/Margin/Column"]
+custom_minimum_size = Vector2(400, 62)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "重启本关"
+
+[node name="ReturnHeadquarters" type="Button" parent="Root/Overlay/Center/Panel/Margin/Column"]
+custom_minimum_size = Vector2(400, 62)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "返回大本营"
+
+[node name="ReturnMainMenu" type="Button" parent="Root/Overlay/Center/Panel/Margin/Column"]
+custom_minimum_size = Vector2(400, 62)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "返回主菜单"

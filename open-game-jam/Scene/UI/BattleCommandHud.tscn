@@ -1,0 +1,168 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/BattleCommandHud.cs" id="1_command_hud"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.12, 0.17, 0.16, 0.98)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.63, 0.57, 0.44, 1)
+corner_radius_top_left = 11
+corner_radius_top_right = 11
+corner_radius_bottom_right = 11
+corner_radius_bottom_left = 11
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_drum"]
+bg_color = Color(0.62, 0.23, 0.19, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_drum_hover"]
+bg_color = Color(0.72, 0.30, 0.22, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_drum_disabled"]
+bg_color = Color(0.35, 0.25, 0.23, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bell"]
+bg_color = Color(0.65, 0.50, 0.32, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_beacon"]
+bg_color = Color(0.25, 0.48, 0.45, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cannon"]
+bg_color = Color(0.46, 0.39, 0.31, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[node name="BattleCommandHud" type="CanvasLayer"]
+visible = false
+layer = 91
+script = ExtResource("1_command_hud")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchor_left = 0.82
+anchor_top = 0.16
+anchor_right = 0.985
+anchor_bottom = 0.82
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="Root/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
+
+[node name="Column" type="VBoxContainer" parent="Root/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Root/Panel/Margin/Column"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93, 0.86, 0.67, 1)
+theme_override_font_sizes/font_size = 27
+text = "指 挥"
+horizontal_alignment = 1
+
+[node name="Separator" type="HSeparator" parent="Root/Panel/Margin/Column"]
+layout_mode = 2
+
+[node name="DrumButton" type="Button" parent="Root/Panel/Margin/Column"]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.91, 0.77, 1)
+theme_override_colors/font_hover_color = Color(1, 0.96, 0.84, 1)
+theme_override_colors/font_disabled_color = Color(0.68, 0.63, 0.58, 1)
+theme_override_font_sizes/font_size = 23
+theme_override_styles/normal = SubResource("StyleBoxFlat_drum")
+theme_override_styles/hover = SubResource("StyleBoxFlat_drum_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_drum_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_drum_disabled")
+text = "擂鼓\n士气 +20 · 攻速 +20%"
+
+[node name="BellButton" type="Button" parent="Root/Panel/Margin/Column"]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+focus_mode = 0
+disabled = true
+theme_override_colors/font_disabled_color = Color(0.81, 0.75, 0.62, 1)
+theme_override_font_sizes/font_size = 23
+theme_override_styles/disabled = SubResource("StyleBoxFlat_bell")
+text = "鸣金\n撤退休整 · 待制作"
+
+[node name="BeaconButton" type="Button" parent="Root/Panel/Margin/Column"]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+focus_mode = 0
+disabled = true
+theme_override_colors/font_disabled_color = Color(0.75, 0.85, 0.81, 1)
+theme_override_font_sizes/font_size = 23
+theme_override_styles/disabled = SubResource("StyleBoxFlat_beacon")
+text = "烽火\n揭示隐身 · 待制作"
+
+[node name="CannonButton" type="Button" parent="Root/Panel/Margin/Column"]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+focus_mode = 0
+disabled = true
+theme_override_colors/font_disabled_color = Color(0.79, 0.75, 0.66, 1)
+theme_override_font_sizes/font_size = 23
+theme_override_styles/disabled = SubResource("StyleBoxFlat_cannon")
+text = "虎蹲炮\n炸桥 / 范围 · 待制作"
+
+[node name="Spacer" type="Control" parent="Root/Panel/Margin/Column"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="DrumStatus" type="Label" parent="Root/Panel/Margin/Column"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.91, 0.79, 0.58, 1)
+theme_override_font_sizes/font_size = 18
+text = "冷却 40 秒 · 同时仅 1 个鼓点"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CancelButton" type="Button" parent="Root/Panel/Margin/Column"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.92, 0.87, 0.75, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_drum_disabled")
+theme_override_styles/hover = SubResource("StyleBoxFlat_drum_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_drum_hover")
+text = "取消当前操作"

@@ -1,13 +1,16 @@
 using Godot;
 
-/// <summary>The main base, resource treasury, and battle defeat target.</summary>
+/// <summary>The main base, army-pay treasury, reputation, and battle defeat target.</summary>
 public partial class Headquarters : Building
 {
     [Signal]
-    public delegate void ResourcesChangedEventHandler(int silver, int armyPay);
+    public delegate void ResourcesChangedEventHandler(int armyPay);
 
-    public int Silver { get; private set; }
+    [Signal]
+    public delegate void ReputationChangedEventHandler(int reputationLevel);
+
     public int ArmyPay { get; private set; }
+    public int ReputationLevel { get; private set; } = 1;
 
     private BuildGrid _grid;
     private Sprite2D _sprite;
@@ -24,8 +27,9 @@ public partial class Headquarters : Building
         }
 
         base._Ready();
-        Silver = Mathf.Max(0, config.StartingSilver);
-        ArmyPay = Mathf.Max(0, config.StartingArmyPay);
+        BattleLevelConfig level = GetNodeOrNull<BattleLevelDefinition>("../../BattleLevel")?.Config;
+        ArmyPay = Mathf.Max(0, level?.StartingArmyPay ?? config.StartingArmyPay);
+        ReputationLevel = GameManager.Instance?.ReputationLevel ?? 1;
         _sprite = GetNodeOrNull<Sprite2D>("Sprite2D");
         _spriteImage = _sprite?.Texture?.GetImage();
 
@@ -53,7 +57,8 @@ public partial class Headquarters : Building
     public override void _UnhandledInput(InputEvent @event)
     {
         if (GameManager.Instance?.CurrentState != GameState.LiveLayer ||
-            @event is not InputEventMouseButton button || !button.Pressed ||
+            MobileTouchInput.ShouldIgnoreWorldClick ||
+            @event is not InputEventMouseButton button || button.Pressed ||
             button.ButtonIndex != MouseButton.Left)
             return;
 
@@ -81,32 +86,29 @@ public partial class Headquarters : Building
         return _spriteImage.GetPixel(x, y).A > 0.1f;
     }
 
-    public bool TrySpendSilver(int amount)
-    {
-        return TrySpendResources(amount, 0);
-    }
-
     public bool TrySpendArmyPay(int amount)
     {
-        return TrySpendResources(0, amount);
-    }
-
-    public bool TrySpendResources(int silver, int armyPay)
-    {
-        if (silver < 0 || armyPay < 0 || silver > Silver || armyPay > ArmyPay)
+        if (amount < 0 || amount > ArmyPay)
             return false;
-        Silver -= silver;
-        ArmyPay -= armyPay;
+        ArmyPay -= amount;
         EmitResourcesChanged();
         return true;
     }
 
-    public void AddSilver(int amount)
+    /// <summary>Chapter 1 raises reputation to 2, through chapter 7 raising it to 8.</summary>
+    public bool CompleteChapter(int chapterNumber)
     {
-        if (amount <= 0)
-            return;
-        Silver = (int)Mathf.Min(int.MaxValue, (long)Silver + amount);
-        EmitResourcesChanged();
+        if (GameManager.Instance == null ||
+            !GameManager.Instance.RecordCompletedChapter(chapterNumber))
+            return false;
+
+        int newLevel = GameManager.Instance.ReputationLevel;
+        if (newLevel != ReputationLevel)
+        {
+            ReputationLevel = newLevel;
+            EmitSignal(SignalName.ReputationChanged, ReputationLevel);
+        }
+        return true;
     }
 
     public void AddArmyPay(int amount)
@@ -115,6 +117,20 @@ public partial class Headquarters : Building
             return;
         ArmyPay = (int)Mathf.Min(int.MaxValue, (long)ArmyPay + amount);
         EmitResourcesChanged();
+    }
+
+    public void ResetBattleArmyPay()
+    {
+        BattleLevelConfig level = GetNodeOrNull<BattleLevelDefinition>("../../BattleLevel")?.Config;
+        ArmyPay = Mathf.Max(0, level?.StartingArmyPay ??
+            (Data as HeadquartersData)?.StartingArmyPay ?? 0);
+        EmitResourcesChanged();
+    }
+
+    public void EnemyReached()
+    {
+        if (GameManager.Instance?.CurrentState == GameState.FightLayer)
+            GameManager.Instance.FailBattle();
     }
 
     protected override void OnDestroyed()
@@ -131,5 +147,5 @@ public partial class Headquarters : Building
     }
 
     private void EmitResourcesChanged() =>
-        EmitSignal(SignalName.ResourcesChanged, Silver, ArmyPay);
+        EmitSignal(SignalName.ResourcesChanged, ArmyPay);
 }

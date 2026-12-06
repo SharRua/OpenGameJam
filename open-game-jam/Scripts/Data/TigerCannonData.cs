@@ -1,6 +1,6 @@
 using Godot;
 
-/// <summary>Special target and ammunition values are configuration only.</summary>
+/// <summary>Bridge damage and ammunition for the Tiger Cannon.</summary>
 [GlobalClass]
 public partial class TigerCannonData : TowerData
 {

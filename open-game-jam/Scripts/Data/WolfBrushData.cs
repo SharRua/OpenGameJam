@@ -1,6 +1,6 @@
 using Godot;
 
-/// <summary>Enemy blocking is configuration only until combat rules are added.</summary>
+/// <summary>Maximum enemies this soldier can hold in its melee lane.</summary>
 [GlobalClass]
 public partial class WolfBrushData : Military
 {

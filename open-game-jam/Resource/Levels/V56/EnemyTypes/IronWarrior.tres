@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnemyTypeConfig" format=3]
+[ext_resource type="Script" path="res://Scripts/Data/EnemyTypeConfig.cs" id="script"]
+[ext_resource type="PackedScene" path="res://Scene/Enemy/IronWarrior.tscn" id="scene"]
+[ext_resource type="Resource" path="res://Resource/Levels/V56/Enemies/IronWarriorStats.tres" id="stats"]
+[resource]
+script = ExtResource("script")
+EnemyScene = ExtResource("scene")
+EnemyId = "ironwarrior"
+TableKey = "iron"
+DisplayName = "铁甲武士"
+Stats = ExtResource("stats")

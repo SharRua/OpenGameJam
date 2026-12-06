@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+[ext_resource type="Script" path="res://Scripts/Data/EnemyData.cs" id="script"]
+[resource]
+script = ExtResource("script")
+EnemyName = "浪人"
+MaxHealth = 650
+MoveSpeed = 6.0
+AttackDamage = 55.0
+AttackInterval = 1
+AttackRange = 1.2
+Armor = 2
+GateDamage = 60
+GateAttackInterval = 1
+CanWade = true

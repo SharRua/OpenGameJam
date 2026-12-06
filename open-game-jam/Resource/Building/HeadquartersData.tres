@@ -6,7 +6,5 @@
 script = ExtResource("1_data")
 DisplayName = "Headquarters"
 MaxHealth = 1000
-BuildCost = 0
 StartingLevel = 1
-StartingSilver = 500
 StartingArmyPay = 100

@@ -40,6 +40,16 @@ public partial class CameraMoveFollow : Node2D
         KeepFollowPointInsideCameraTravel();
     }
 
+    public void PanByViewportDelta(Vector2 viewportDelta)
+    {
+        if (GameManager.Instance?.CurrentState != GameState.FightLayer ||
+            _camera == null || _camera.Zoom.X <= 0f || _camera.Zoom.Y <= 0f)
+            return;
+
+        GlobalPosition -= viewportDelta / _camera.Zoom;
+        KeepFollowPointInsideCameraTravel();
+    }
+
     private void KeepFollowPointInsideCameraTravel()
     {
         if (_camera == null || MovementBounds?.Shape is not RectangleShape2D rectangle)

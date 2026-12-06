@@ -35,6 +35,52 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="WavePanel" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchor_left = 0.28
+anchor_top = 0.015
+anchor_right = 0.97
+anchor_bottom = 0.105
+theme_override_styles/panel = SubResource("StyleBoxFlat_bar")
+
+[node name="Margin" type="MarginContainer" parent="Root/WavePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 6
+
+[node name="Row" type="HBoxContainer" parent="Root/WavePanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="WaveStatus" type="Label" parent="Root/WavePanel/Margin/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.22, 0.27, 0.24, 1)
+theme_override_font_sizes/font_size = 22
+text = "第 1/2 波 · 战前布阵"
+vertical_alignment = 1
+
+[node name="ArmyPay" type="Label" parent="Root/WavePanel/Margin/Row"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22, 0.27, 0.24, 1)
+theme_override_font_sizes/font_size = 22
+text = "军饷 60"
+vertical_alignment = 1
+
+[node name="Reposition" type="Button" parent="Root/WavePanel/Margin/Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(120, 54)
+theme_override_font_sizes/font_size = 20
+text = "换位"
+
+[node name="NextWave" type="Button" parent="Root/WavePanel/Margin/Row"]
+layout_mode = 2
+custom_minimum_size = Vector2(190, 54)
+theme_override_font_sizes/font_size = 20
+text = "开始第 1 波"
+
 [node name="Panel" type="PanelContainer" parent="Root"]
 layout_mode = 1
 anchor_left = 0.025

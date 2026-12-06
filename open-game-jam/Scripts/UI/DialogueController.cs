@@ -112,6 +112,14 @@ public partial class DialogueController : CanvasLayer
 
     public override void _Input(InputEvent @event)
     {
+        if (IsDialogueOpen && @event is InputEventMouseButton
+            { ButtonIndex: MouseButton.Left, Pressed: false })
+        {
+            Advance();
+            GetViewport().SetInputAsHandled();
+            return;
+        }
+
         if (@event is not InputEventKey key || !key.Pressed || key.Echo)
             return;
 

@@ -12,11 +12,13 @@ public partial class PlayerController : CharacterBody2D
     [Export] public CameraMoveFollow FightCameraTarget { get; set; }
 
     private PhantomCamera2D _phantomCamera;
+    private MobileJoystick _mobileJoystick;
 
     public override void _Ready()
     {
         CharacterSprite ??= GetNodeOrNull<AnimatedSprite2D>("AnimatedSprite2D");
         FightCameraTarget ??= GetNodeOrNull<CameraMoveFollow>("../FightCameraTarget");
+        _mobileJoystick = GetNodeOrNull<MobileJoystick>("../MobileJoystick");
         _phantomCamera = GetNodeOrNull<Node2D>("../PhantomCamera2D")?.AsPhantomCamera2D();
 
         if (CharacterSprite == null || FightCameraTarget == null || _phantomCamera == null)
@@ -51,8 +53,10 @@ public partial class PlayerController : CharacterBody2D
             return;
         }
 
-        Velocity = Input.GetVector(
-            "move_left", "move_right", "move_up", "move_down") * Speed;
+        Vector2 direction = _mobileJoystick?.IsTouching == true
+            ? _mobileJoystick.Direction
+            : Input.GetVector("move_left", "move_right", "move_up", "move_down");
+        Velocity = direction * Speed;
         MoveAndSlide();
         UpdateAnimation();
     }

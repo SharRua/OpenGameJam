@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+[ext_resource type="Script" path="res://Scripts/Data/EnemyData.cs" id="script"]
+[resource]
+script = ExtResource("script")
+EnemyName = "撞门车"
+MaxHealth = 2200
+MoveSpeed = 3.0
+AttackDamage = 0.0
+AttackInterval = 0
+AttackRange = 0
+Armor = 8
+GateDamage = 350
+GateAttackInterval = 2
+IgnoresUnits = true
+GunDamageMultiplier = 4.8

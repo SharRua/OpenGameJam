@@ -9,4 +9,3 @@ script = ExtResource("1_entry")
 DisplayName = "刀盾兵"
 Icon = ExtResource("2_icon")
 UnitScene = ExtResource("3_unit")
-Quantity = 4
